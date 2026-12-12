@@ -11,6 +11,7 @@
     import { renderStyle } from '/src/render.js'
     import { ICON_NAMES } from '/src/icons.js'
     import { defaultState } from '/src/storage.js'
+    window.ICON_NAMES = ICON_NAMES
     window.openPicker = options => openPicker({ icons: ICON_NAMES, render: renderStyle, lang: 'en', state: defaultState(), ...options })
     window.ready = true
   </script>

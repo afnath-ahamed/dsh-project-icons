@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- **The full Lucide catalog: 1,543 icons** (up from 251 hand-picked ones). Lucide exports 1,743 names, of which 200 are aliases pointing at identical artwork, so each drawing appears once.
+- Catalog entries are stored in a compact encoded form and decoded on demand with a cache, which keeps the bundle at 273 KB instead of the ~450 KB the verbose shape would need.
+- Verified performance with the larger catalog: picker opens in ~54 ms, a search keystroke resolves in ~2 ms, and only 72 icons render per page.
+- Added a browser test that fails if opening or searching degrades beyond a fixed budget.
+
 ## 0.1.4
 
 - **Fixed the plugin disappearing entirely.** Building with `--external:react` made esbuild emit a `require` shim that throws at load time in the browser, so the whole module failed to evaluate and the **Customize Project** menu entry (and the icon) vanished. React is now taken from the module factory's `require` argument, and the bundle contains no dynamic `require`.

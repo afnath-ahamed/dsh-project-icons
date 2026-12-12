@@ -24,6 +24,37 @@ async function open(page, options = {}) {
   await expect(page.locator('dialog.dpi-picker')).toBeVisible()
 }
 
+// The catalog grew from 251 to 1,543 icons, so opening and searching must stay
+// interactive. Thresholds are generous to absorb CI noise; they exist to catch
+// an accidental regression (for example rendering the whole catalog at once).
+test('opens a 1,500+ icon catalog quickly', async ({ page }) => {
+  const count = await page.evaluate(() => window.ICON_NAMES.length)
+  expect(count).toBeGreaterThan(1500)
+
+  const opened = await page.evaluate(() => {
+    const started = performance.now()
+    window.openPicker({
+      title: 'Perf', style: { kind: 'default', value: '', color: null },
+      save() {}, backup: async () => {}, restore: async () => true,
+    })
+    document.querySelector('dialog.dpi-picker [data-icon]')
+    return performance.now() - started
+  })
+  expect(opened).toBeLessThan(400)
+  await expect(page.locator('.dpi-grid [data-icon]')).toHaveCount(72)
+
+  const searched = await page.evaluate(() => {
+    const input = document.querySelector('[data-dpi=search]')
+    const started = performance.now()
+    input.value = 'arrow'
+    input.dispatchEvent(new Event('input'))
+    return performance.now() - started
+  })
+  expect(searched).toBeLessThan(200)
+  await expect(page.locator('.dpi-grid [data-icon]').first()).toBeVisible()
+  await page.keyboard.press('Escape')
+})
+
 test('searches and saves an icon', async ({ page }) => {
   await open(page)
   await page.locator('[data-dpi=search]').fill('rocket')

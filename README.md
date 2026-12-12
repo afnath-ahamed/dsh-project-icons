@@ -24,7 +24,7 @@ customize. Everything else stays exactly as DSH rendered it.
 
 ## Features
 
-- **251 built-in icons** with search, synonyms and categories, from the Lucide icon set.
+- **1,543 built-in icons** with search, synonyms and categories — the whole Lucide set, with aliases deduplicated.
 - **Icon colors** — 40 preset swatches, a native color picker or a hex value.
 - **Emoji** as a project icon.
 - **Your own image** (PNG, JPEG or WebP), cropped to a square on your device and
