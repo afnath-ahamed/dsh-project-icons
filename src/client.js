@@ -1,3 +1,4 @@
+import React from 'react'
 import CSS from './picker.css'
 import { ICON_NAMES } from './icons.js'
 import { integrate } from './integration.js'
@@ -8,6 +9,7 @@ import {
 } from './storage.js'
 
 const PLUGIN_ID = 'dsh-project-icons'
+const h = React.createElement
 
 function detectLanguage(state) {
   if (state.language === 'en' || state.language === 'zh') return state.language
@@ -29,24 +31,17 @@ function download(text) {
   }, 1000)
 }
 
-// Builds an SVG glyph node for a contextMenu.icon slot. Mirrors the pattern
+// Builds a React element for a contextMenu.icon slot. Mirrors the pattern
 // used by @sevenjustin/dsh-session-delete so DSH renders it natively.
 function glyph(d) {
   return function Glyph() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    svg.setAttribute('viewBox', '0 0 16 16')
-    svg.setAttribute('width', '16')
-    svg.setAttribute('height', '16')
-    svg.setAttribute('fill', 'none')
-    svg.setAttribute('stroke', 'currentColor')
-    svg.setAttribute('stroke-width', '1.5')
-    svg.setAttribute('stroke-linecap', 'round')
-    svg.setAttribute('stroke-linejoin', 'round')
-    svg.setAttribute('aria-hidden', 'true')
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    path.setAttribute('d', d)
-    svg.append(path)
-    return svg
+    return h('svg', {
+      viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true',
+      style: { display: 'block' },
+    }, h('path', {
+      d, fill: 'none', stroke: 'currentColor', strokeWidth: 1.3,
+      strokeLinecap: 'round', strokeLinejoin: 'round',
+    }))
   }
 }
 
