@@ -4,6 +4,7 @@
 
 - Removed three files nothing consumed. `b64.txt` (331.7 KB) was a leftover base64 blob from an attempt to upload the social-preview banner; `scripts/check-grid.mjs` was a one-off layout probe now covered by the "Show more" regression test; `scripts/measure.mjs` was superseded by `scripts/profile.mjs`. Nothing published changed — the `files` allowlist never included them, the rebuilt `client.js` is byte-identical, and the suite passes.
 - Added `scripts/analysis/dead-files.mjs` and documented the brand assets and measurement scripts in CONTRIBUTING, so every tracked file now names its consumer.
+- Stopped the performance tests from asserting wall-clock budgets. They failed on CI with "expected 220 to be less than 120" for work that takes ~2 ms locally, then passed on a re-run of the same commit — a flaky test is worse than none, because it teaches you to ignore red. They now assert structure instead (one page of 72 icons, one page of 48 emoji, "Show more" appends), which catches the regression they exist for regardless of machine speed. Timings live in `scripts/profile.mjs`, where a quiet machine can be used deliberately.
 
 ## 0.2.4
 

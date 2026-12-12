@@ -24,54 +24,55 @@ async function open(page, options = {}) {
   await expect(page.locator('dialog.dpi-picker')).toBeVisible()
 }
 
-// The catalog grew from 251 to 1,543 icons, so opening and searching must stay
-// interactive. Thresholds are generous to absorb CI noise; they exist to catch
-// an accidental regression (for example rendering the whole catalog at once).
-test('opens a 1,500+ icon catalog quickly', async ({ page }) => {
+// These two tests used to assert wall-clock budgets. That was a mistake and busy
+// CI runners proved it: the suite failed with "expected 220 to be less than 120"
+// for work that takes ~2 ms locally, then passed on a re-run of the same commit.
+// An absolute time measured on shared hardware is not a stable assertion, and a
+// test that fails at random is worse than no test.
+//
+// The regressions these tests exist to catch are all structural, so that is what
+// they assert now: how many cells one paint produces. Rendering the whole
+// catalog at once — the actual bug they were written for — shows up as a cell
+// count, and a count does not depend on how fast the machine is.
+//
+// Timings are measured deliberately by `scripts/profile.mjs` and quoted in the
+// README, which is the right home for a number that needs a quiet machine.
+// A catastrophic hang is still caught by the test runner's own timeout.
+
+test('renders one page of a 1,500+ icon catalog', async ({ page }) => {
   const count = await page.evaluate(() => window.ICON_NAMES.length)
   expect(count).toBeGreaterThan(1500)
 
-  const opened = await page.evaluate(() => {
-    const started = performance.now()
-    window.openPicker({
-      title: 'Perf', style: { kind: 'default', value: '', color: null },
-      save() {}, backup: async () => {}, restore: async () => true,
-    })
-    document.querySelector('dialog.dpi-picker [data-icon]')
-    return performance.now() - started
-  })
-  expect(opened).toBeLessThan(400)
-  await expect(page.locator('.dpi-grid [data-icon]')).toHaveCount(72)
+  await page.evaluate(() => window.openPicker({
+    title: 'Perf', style: { kind: 'default', value: '', color: null },
+    save() {}, backup: async () => {}, restore: async () => true,
+  }))
 
-  const searched = await page.evaluate(() => {
-    const input = document.querySelector('[data-dpi=search]')
-    const started = performance.now()
-    input.value = 'arrow'
-    input.dispatchEvent(new Event('input'))
-    return performance.now() - started
-  })
-  expect(searched).toBeLessThan(200)
-  await expect(page.locator('.dpi-grid [data-icon]').first()).toBeVisible()
+  // The guard: one page, not all 1,543.
+  await expect(page.locator('.dpi-grid [data-icon]')).toHaveCount(72)
+  // And the catalog is reachable, not just the first page.
+  await expect(page.locator('[data-dpi=more]')).toHaveCount(1)
+
+  const input = page.locator('[data-dpi=search]')
+  await input.fill('arrow')
+  const matches = await page.locator('.dpi-grid [data-icon]').count()
+  expect(matches).toBeGreaterThan(0)
+  expect(matches).toBeLessThanOrEqual(72)
+
+  await input.fill('zzzznope')
+  await expect(page.locator('.dpi-empty')).toBeVisible()
   await page.keyboard.press('Escape')
 })
 
-// Rendering every emoji at once cost ~90 ms on first paint; paging them cut
-// that to ~2 ms. Assert the paging exists, and that a switch stays cheap even
-// when layout is forced (which is what the user actually pays).
+// Rendering every emoji at once cost ~90 ms on first paint; paging cut that. The
+// proof is that one paint yields a single page of 48 cells, which holds
+// regardless of machine speed.
 test('renders emoji a page at a time', async ({ page }) => {
   await open(page)
-
-  const firstSwitch = await page.evaluate(() => {
-    const started = performance.now()
-    document.querySelector('[data-mode=emoji]').click()
-    const dialog = document.querySelector('dialog.dpi-picker')
-    void dialog.offsetHeight
-    void getComputedStyle(dialog).height
-    return performance.now() - started
-  })
-  expect(firstSwitch).toBeLessThan(120)
+  await page.locator('[data-mode=emoji]').click()
 
   const cells = page.locator('.dpi-grid [data-emoji]')
+  // The guard: 48 rendered, not all 126.
   await expect(cells).toHaveCount(48)
 
   const more = page.locator('[data-dpi=more]')
