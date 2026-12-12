@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4
+
+- **Fixed the plugin disappearing entirely.** Building with `--external:react` made esbuild emit a `require` shim that throws at load time in the browser, so the whole module failed to evaluate and the **Customize Project** menu entry (and the icon) vanished. React is now taken from the module factory's `require` argument, and the bundle contains no dynamic `require`.
+- The icon is registered only when React is actually available; if the slot API is missing, the menu entry still appears without an icon instead of failing.
+- Added a regression test asserting the built bundle contains no dynamic require shim.
+
+## 0.1.3
+
+- Switched the `contextMenu.icon` slot to React elements (`React.createElement`) so DSH can render it.
+
 ## 0.1.2
 
 - Fixed missing icon on **Customize Project** context menu item — icon slot registration now uses the correct generator pattern and try/catch (matching `@sevenjustin/dsh-session-delete`), so the menu item no longer crashes on load.

@@ -1,4 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+
+// Regression guard: externalising a module makes esbuild emit a `require` shim
+// that throws at load time in the browser, which silently removes every menu
+// entry the plugin contributes. The bundle must never contain one.
+test('bundle loads without a dynamic require shim', () => {
+  const source = readFileSync(new URL('../../client.js', import.meta.url), 'utf8')
+  expect(source).not.toContain('Dynamic require')
+})
 
 // Exercises the built IIFE bundle the way DSH loads it, not just the sources.
 test('built bundle registers, applies and decorates a workspace row', async ({ page }) => {

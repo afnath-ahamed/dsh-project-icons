@@ -1,4 +1,3 @@
-import React from 'react'
 import CSS from './picker.css'
 import { ICON_NAMES } from './icons.js'
 import { integrate } from './integration.js'
@@ -9,7 +8,6 @@ import {
 } from './storage.js'
 
 const PLUGIN_ID = 'dsh-project-icons'
-const h = React.createElement
 
 function detectLanguage(state) {
   if (state.language === 'en' || state.language === 'zh') return state.language
@@ -31,42 +29,49 @@ function download(text) {
   }, 1000)
 }
 
-// Builds a React element for a contextMenu.icon slot. Mirrors the pattern
-// used by @sevenjustin/dsh-session-delete so DSH renders it natively.
-function glyph(d) {
+// DSH renders contextMenu.icon slots with React, so the slot component must
+// return a React element, not a raw DOM node. React comes from the module
+// factory's require argument; when it is unavailable we skip the icon instead
+// of throwing, so the menu entry itself always survives.
+function glyph(React, d) {
   return function Glyph() {
-    return h('svg', {
+    return React.createElement('svg', {
       viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true',
       style: { display: 'block' },
-    }, h('path', {
+    }, React.createElement('path', {
       d, fill: 'none', stroke: 'currentColor', strokeWidth: 1.3,
       strokeLinecap: 'round', strokeLinejoin: 'round',
     }))
   }
 }
 
-function plugin(ctx) {
+function registerMenuIcon(ctx, React) {
+  if (!React || typeof React.createElement !== 'function') return
+  const slots = ctx.slots !== undefined
+    ? ctx.slots
+    : (typeof ctx.get === 'function' ? ctx.get('slots') : undefined)
+  if (slots === undefined || slots === null) return
+  const CustomizeMenuIcon = glyph(
+    React,
+    'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z',
+  )
+  try {
+    slots.inject('contextMenu.icon', function* () {
+      yield slots.register(
+        { name: 'contextMenu.icon', key: 'dsh-project-icons.edit' },
+        CustomizeMenuIcon,
+      )
+    })
+  } catch (e) {
+    console.error('[dsh-project-icons] icon slot registration failed', e)
+  }
+}
+
+function plugin(ctx, React) {
   let state = loadState()
   let integration
 
-  // Icon for the "Customize Project" context menu item: folder-with-wand.
-  // Matches the visual language of native menu items (Rename, Archive, Delete).
-  const CustomizeMenuIcon = glyph(
-    'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z',
-  )
-
-  // Register contextMenu.icon slot safely: get slots, wrap in try/catch,
-  // use a generator function (required by DSH slot API).
-  const slots = ctx.slots !== undefined ? ctx.slots : ctx.get('slots')
-  if (slots !== undefined && slots !== null) {
-    try {
-      slots.inject('contextMenu.icon', function* () {
-        yield slots.register({ name: 'contextMenu.icon', key: 'dsh-project-icons.edit' }, CustomizeMenuIcon)
-      })
-    } catch (e) {
-      console.error('[dsh-project-icons] icon slot registration failed', e)
-    }
-  }
+  registerMenuIcon(ctx, React)
 
   const styleEl = document.createElement('style')
   styleEl.setAttribute('data-plugin-css', PLUGIN_ID)
@@ -112,15 +117,21 @@ function plugin(ctx) {
   }
 }
 
-export function apply(ctx) {
-  ctx.effect(() => plugin(ctx), 'dsh-project icons')
+export function apply(ctx, React) {
+  ctx.effect(() => plugin(ctx, React), 'dsh-project icons')
 }
 
 if (typeof window !== 'undefined' && window.__ModuleLoader__) {
   window.__ModuleLoader__.load({
     id: PLUGIN_ID,
-    factory() {
-      return { inject: ['contextMenus', 'slots'], apply }
+    factory(require) {
+      let React
+      try {
+        React = typeof require === 'function' ? require('react') : undefined
+      } catch {
+        React = undefined
+      }
+      return { inject: ['contextMenus', 'slots'], apply: ctx => apply(ctx, React) }
     },
   })
 }
