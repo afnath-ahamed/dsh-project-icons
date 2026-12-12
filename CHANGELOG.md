@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5
+
+- The README "Website" link now points at the deployed site (`https://afnath-ahamed.github.io/dsh-project-icons/`) instead of a relative path to `docs/index.html`. That relative path resolved to raw source on npm, so the link went nowhere useful for anyone reading the package page. Added a Discussions link too.
+- Documentation only; `client.js` is byte-identical to 0.2.4.
+
 ## Unreleased
 
 - Removed three files nothing consumed. `b64.txt` (331.7 KB) was a leftover base64 blob from an attempt to upload the social-preview banner; `scripts/check-grid.mjs` was a one-off layout probe now covered by the "Show more" regression test; `scripts/measure.mjs` was superseded by `scripts/profile.mjs`. Nothing published changed — the `files` allowlist never included them, the rebuilt `client.js` is byte-identical, and the suite passes.

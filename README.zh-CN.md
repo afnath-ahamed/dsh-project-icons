@@ -9,8 +9,9 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
-  <a href="docs/index.html">网站</a> ·
-  <a href="CHANGELOG.md">更新日志</a>
+  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">网站</a> ·
+  <a href="CHANGELOG.md">更新日志</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">讨论</a>
 </p>
 
 ![自定义对话框](docs/picker.png)

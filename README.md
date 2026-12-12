@@ -9,8 +9,9 @@
 <p align="center">
   <a href="README.zh-CN.md">中文</a> ·
   <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
-  <a href="docs/index.html">Website</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">Discussions</a>
 </p>
 
 ![The customization dialog](docs/picker.png)

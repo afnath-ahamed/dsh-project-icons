@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-icons",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Project icons, colors and images for every DeepSeek Harness workspace, without replacing the native sidebar.",
   "license": "MIT",
   "type": "module",
