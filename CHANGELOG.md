@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+- **Fixed: typing an emoji and then pressing "Show more" cleared the input.** The emoji list had a click handler that reset the field on any click inside it, so paging looked like it discarded what you had typed. It now clears only when you actually pick an emoji from the grid, which is the one case where the text would contradict the selection.
+
+- Verified the sidebar mutation observer is not a performance concern. The callback runs a document-wide `querySelectorAll` on every mutation; measured on a document of **12,211 nodes with 40 workspace rows**, one pass costs **0.002 ms** (0.014 ms including per-row reads). The signature guard means unchanged rows are not re-rendered. No change was made, because there is nothing to fix — `scripts/observer-cost.mjs` reproduces the measurement.
+
 ## 0.2.3
 
 - **Fixed a visible break between pages in "Show more".** Each page was rendered into its own grid, so whenever a page boundary did not land on a full row the last row was left short and the next page started a fresh block, leaving a ragged row and a seam under it. Pages now append into a single grid, so rows flow continuously at any column count or window width.

@@ -104,6 +104,21 @@ test('show more appends to one continuous grid', async ({ page }) => {
   expect(pitch.max - pitch.min).toBeLessThanOrEqual(1)
 })
 
+// Pressing "Show more" used to clear the typed emoji because the whole list had
+// a click handler that reset the field. Only picking a grid emoji should.
+test('keeps typed emoji when paging, clears it when a grid emoji is picked', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-mode=emoji]').click()
+  const input = page.locator('[data-dpi=emoji-input]')
+  await input.fill('🚀')
+
+  await page.locator('[data-dpi=more]').click()
+  await expect(input).toHaveValue('🚀')
+
+  await page.locator('.dpi-grid [data-emoji]').first().click()
+  await expect(input).toHaveValue('')
+})
+
 test('searches and saves an icon', async ({ page }) => {
   await open(page)
   await page.locator('[data-dpi=search]').fill('rocket')

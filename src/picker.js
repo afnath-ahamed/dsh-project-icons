@@ -320,7 +320,12 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
       if ([...new Intl.Segmenter().segment(v)].length === 1 && /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(v)) pick('emoji', v)
       else { message(t.invalidEmoji, true); confirm.disabled = true }
     }
-    list.onclick = () => { input.value = '' }
+    // Clear the typed text only when a grid emoji was chosen, so it cannot
+    // contradict the selection. Clearing on any click also wiped the input when
+    // the user pressed "Show more".
+    list.onclick = event => {
+      if (event.target.closest('[data-emoji]') !== null) input.value = ''
+    }
     row.append(input, cat)
     panel.append(row, list)
     show()
