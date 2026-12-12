@@ -279,10 +279,22 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
     input.placeholder = t.paste
     input.maxLength = 32
     const list = el('div', 'list')
+    // Emoji glyphs are rasterised on first paint, which is the single most
+    // expensive step in the dialog (~90 ms for the whole set at once). Render a
+    // page at a time instead, so switching tabs stays responsive.
     function show() {
-      const items = emojiGroups.filter(c => !emojiGroup || emojiGroup === c[0]).flatMap(c => c[2].split(' '))
-      list.replaceChildren(grid(items, true))
+      list.replaceChildren()
       list.scrollTop = 0
+      const items = emojiGroups.filter(c => !emojiGroup || emojiGroup === c[0]).flatMap(c => c[2].split(' '))
+      const more = button('more', t.more, () => appendPage(true))
+      list.append(more)
+      function appendPage(focus) {
+        const page = grid(items.splice(0, 48), true)
+        more.before(page)
+        if (!items.length) more.remove()
+        if (focus) page.firstElementChild.focus()
+      }
+      appendPage(false)
     }
     const cat = select('category', t.category, [['', t.emoji], ...emojiGroups.map(c => [c[0], c[+zh]])], emojiGroup,
       value => { emojiGroup = value; show() })

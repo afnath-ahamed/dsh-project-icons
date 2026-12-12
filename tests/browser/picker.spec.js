@@ -55,6 +55,33 @@ test('opens a 1,500+ icon catalog quickly', async ({ page }) => {
   await page.keyboard.press('Escape')
 })
 
+// Rendering every emoji at once cost ~90 ms on first paint; paging them cut
+// that to ~2 ms. Assert the paging exists, and that a switch stays cheap even
+// when layout is forced (which is what the user actually pays).
+test('renders emoji a page at a time', async ({ page }) => {
+  await open(page)
+
+  const firstSwitch = await page.evaluate(() => {
+    const started = performance.now()
+    document.querySelector('[data-mode=emoji]').click()
+    const dialog = document.querySelector('dialog.dpi-picker')
+    void dialog.offsetHeight
+    void getComputedStyle(dialog).height
+    return performance.now() - started
+  })
+  expect(firstSwitch).toBeLessThan(120)
+
+  const cells = page.locator('.dpi-grid [data-emoji]')
+  await expect(cells).toHaveCount(48)
+
+  const more = page.locator('[data-dpi=more]')
+  await expect(more).toHaveCount(1)
+  await more.click()
+  expect(await cells.count()).toBeGreaterThan(48)
+
+  await page.keyboard.press('Escape')
+})
+
 test('searches and saves an icon', async ({ page }) => {
   await open(page)
   await page.locator('[data-dpi=search]').fill('rocket')

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2
+
+- **Emoji tab is ~50× faster.** Rendering all ~130 emoji at once cost **90 ms** on first paint, because every glyph has to be rasterised before the tab responds. The grid now page-renders 48 at a time with **Show more**, the same way the icon grid already worked: measured **90 ms → ~1.7 ms** with layout forced, so the number reflects what the user actually waits for.
+- Profiled the rest of the dialog and left it alone, because it was already fast: warm open ~6 ms, search keystroke ~1–2 ms, tab switches ~0.2–1.5 ms. A cold open costs ~50 ms once per session (first-call JIT and style resolution); lower than that was not worth added complexity.
+- Tried caching built SVG nodes and cloning them for the grid. It made cold open **worse** (49 → 85 ms) because the first use pays build *and* clone, so it was reverted rather than shipped.
+- Added a browser test that asserts emoji are paged and that a first switch stays under budget.
+
 ## 0.2.1
 
 - Documentation only. The status line no longer pins a version: it said `0.1.0 beta` in README, the landing page and the banner, which had been stale since v0.1.1. It now reads "public beta" and states which platforms are actually verified.

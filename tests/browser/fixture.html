@@ -13,6 +13,9 @@
     import { defaultState } from '/src/storage.js'
     window.ICON_NAMES = ICON_NAMES
     window.openPicker = options => openPicker({ icons: ICON_NAMES, render: renderStyle, lang: 'en', state: defaultState(), ...options })
+    // Same call, but returns the cleanup handle instead of discarding it, so a
+    // benchmark can close the dialog and time repeated opens.
+    window.openPickerRaw = options => openPicker({ icons: ICON_NAMES, render: renderStyle, lang: 'en', state: defaultState(), ...options })
     window.ready = true
   </script>
 </body>

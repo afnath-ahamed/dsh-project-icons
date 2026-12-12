@@ -68,6 +68,25 @@ dsh plugin --profile <配置名> add dsh-project-icons
 
 如果未来 DSH 修改侧栏结构，插件会停止装饰无法识别的行，而不会干扰侧栏。
 
+## 性能
+
+以下数据在 Chromium 中测量，并强制触发布局，因此包含实际绘制耗时，而不只是排队 JavaScript 的时间：
+
+| 操作 | 耗时 |
+| --- | --- |
+| 打开对话框（已预热） | 约 6 ms |
+| 打开对话框（每个会话首次） | 约 50 ms |
+| 搜索输入 | 约 1–2 ms |
+| 切换图标 / 表情 / 图片标签 | 约 0.2–2 ms |
+| 打包体积 273 KB；图标每页 72 个，表情每页 48 个 | |
+
+`scripts/profile.mjs` 可在本地复现这些数据：
+
+```bash
+node tests/browser/server.mjs &
+node scripts/profile.mjs
+```
+
 ## 隐私
 
 所有设置仅保存在浏览器的 `localStorage` 中。图片在本地缩放，不会上传。

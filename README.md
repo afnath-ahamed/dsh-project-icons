@@ -71,6 +71,26 @@ Reset returns a project to the native folder icon.
 If the sidebar layout changes in a future DSH release, the plugin stops
 decorating rows it no longer recognizes instead of interfering with the sidebar.
 
+## Performance
+
+Measured in Chromium with layout forced, so the numbers include the cost of
+painting, not just the JavaScript that queues it:
+
+| Action | Time |
+| --- | --- |
+| Open the dialog (warm) | ~6 ms |
+| Open the dialog (first time in a session) | ~50 ms |
+| Search keystroke | ~1–2 ms |
+| Switch icon/emoji/image tabs | ~0.2–2 ms |
+| 273 KB bundle; 72 icons per page, 48 emoji per page | |
+
+`scripts/profile.mjs` reproduces these numbers against a dev server:
+
+```bash
+node tests/browser/server.mjs &
+node scripts/profile.mjs
+```
+
 ## Privacy
 
 All preferences live in your browser's `localStorage`. Images are resized
