@@ -40,7 +40,7 @@
   <!-- Badges -->
   <g transform="translate(460, 380)">
     <rect x="0" y="0" width="150" height="36" rx="6" fill="url(#accent)"/>
-    <text x="75" y="24" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="600" fill="#0f0e17">v0.1.0 beta</text>
+    <text x="75" y="24" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="600" fill="#0f0e17">public beta</text>
     <rect x="170" y="0" width="140" height="36" rx="6" fill="#2a2838" stroke="#3b3750"/>
     <text x="240" y="24" text-anchor="middle" font-family="system-ui" font-size="14" fill="#a9a4c2">MIT License</text>
     <rect x="330" y="0" width="160" height="36" rx="6" fill="#2a2838" stroke="#3b3750"/>

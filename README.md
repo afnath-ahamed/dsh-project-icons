@@ -19,8 +19,8 @@ DSH Project Icons is a small, offline plugin for the DeepSeek Harness sidebar. I
 keeps the native sidebar and only replaces the folder glyph of the projects you
 customize. Everything else stays exactly as DSH rendered it.
 
-> **Status: 0.1.0 beta.** The plugin has been tested against DSH `0.2.2-rc.5` on
-> Windows Desktop. Other versions and platforms are not yet verified.
+> **Status: public beta.** Tested against DSH `0.2.2-rc.5` on Windows Desktop.
+> Other versions and platforms are not yet verified.
 
 ## Features
 
