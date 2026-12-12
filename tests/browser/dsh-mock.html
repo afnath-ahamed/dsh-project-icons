@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DSH mock</title>
+</head>
+<body>
+  <div id="sidebar"></div>
+  <script>
+    // Minimal stand-in for the parts of DSH the plugin touches: the module
+    // loader, the contextMenus registry, the slots API and ctx.effect.
+    window.__ModuleLoader__ = { load: module => { window.__pluginModule = module } }
+  </script>
+  <script src="/node_modules/react/umd/react.production.min.js"></script>
+  <script src="/client.js"></script>
+  <script>
+    // DSH hands the module factory a `require`; without it the plugin skips the
+    // menu icon (by design). Supply the same thing here so the icon path is real.
+    window.mockRequire = name => {
+      if (name === 'react') return window.React
+      throw new Error('mock require does not provide: ' + name)
+    }
+    window.bootPlugin = (withReact = true) => {
+      const menus = []
+      const cleanups = []
+      let activeIcons = 0
+      const ctx = {
+        contextMenus: {
+          register(options) {
+            menus.push(options)
+            return () => { const at = menus.indexOf(options); if (at >= 0) menus.splice(at, 1) }
+          },
+        },
+        slots: {
+          inject(name, generator) { for (const _ of generator()) activeIcons += 1 },
+          register() { return () => { activeIcons -= 1 } },
+        },
+        effect(fn) { cleanups.push(fn()) },
+      }
+      const factory = window.__pluginModule.factory(withReact ? window.mockRequire : undefined)
+      factory.apply(ctx)
+      window.plugin = {
+        menus,
+        cleanups,
+        iconSlots: () => activeIcons,
+        items(target, payload) {
+          return menus
+            .filter(menu => menu.target === target)
+            .flatMap(menu => menu.resolve(payload))
+        },
+        run(target, payload, id) {
+          const item = this.items(target, payload).find(entry => entry.id === id)
+          if (!item) throw new Error('menu item not found: ' + id)
+          return item.run()
+        },
+        dispose() {
+          for (const cleanup of cleanups.reverse()) cleanup()
+          cleanups.length = 0
+        },
+      }
+      return window.plugin
+    }
+
+    // Adds a sidebar row shaped like the one DSH renders.
+    window.addRow = (id, title) => {
+      const row = document.createElement('div')
+      row.dataset.rowKey = 'workspace:' + id
+      row.innerHTML = '<span><svg class="native"><path d="M0 0h1v1H0z"></path></svg></span><span class="title"></span>'
+      row.querySelector('.title').textContent = title
+      document.getElementById('sidebar').append(row)
+      return row
+    }
+  </script>
+</body>
+</html>
