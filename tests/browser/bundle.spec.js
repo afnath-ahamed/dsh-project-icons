@@ -16,6 +16,7 @@ test('built bundle registers, applies and decorates a workspace row', async ({ p
     const cleanups = []
     const ctx = {
       contextMenus: { register: () => () => {} },
+      slots: { inject: () => () => {} },
       effect: fn => { cleanups.push(fn()) },
     }
     const factory = module.factory()

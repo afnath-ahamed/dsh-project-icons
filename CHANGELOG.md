@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed missing icon on **Customize Project** context menu item — now has a proper folder-with-wand icon matching native menu items.
+
 ## 0.1.0 (beta)
 
 First public beta.

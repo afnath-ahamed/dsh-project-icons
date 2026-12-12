@@ -13,6 +13,7 @@ export function integrate(ctx, api) {
       ? [{
           id: 'customize',
           label: api.label(),
+          icon: { key: 'dsh-project-icons.edit' },
           run: () => api.open(workspaceId, displayTitle || ''),
         }]
       : [],

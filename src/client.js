@@ -34,6 +34,34 @@ function plugin(ctx) {
   let state = loadState()
   let integration
 
+  // Icon for the "Customize Project" context menu item
+  function CustomizeMenuIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('width', '16')
+    svg.setAttribute('height', '16')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '2')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    path.setAttribute('d', 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7')
+    const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    path2.setAttribute('d', 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z')
+    svg.append(path)
+    svg.append(path2)
+    return svg
+  }
+
+  ctx.slots.inject('contextMenu.icon', () =>
+    ctx.slots.register(
+      { name: 'contextMenu.icon', key: 'dsh-project-icons.edit' },
+      CustomizeMenuIcon,
+    ),
+  )
+
   const styleEl = document.createElement('style')
   styleEl.setAttribute('data-plugin-css', PLUGIN_ID)
   styleEl.textContent = CSS
