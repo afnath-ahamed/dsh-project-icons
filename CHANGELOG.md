@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Fixed missing icon on **Customize Project** context menu item — icon slot registration now uses the correct generator pattern and try/catch (matching `@sevenjustin/dsh-session-delete`), so the menu item no longer crashes on load.
+
 ## 0.1.1
 
 - Fixed missing icon on **Customize Project** context menu item — now has a proper folder-with-wand icon matching native menu items.

@@ -23,44 +23,55 @@ function download(text) {
   link.download = `dsh-project-icons-${new Date().toISOString().slice(0, 10)}.json`
   document.body.append(link)
   link.click()
-  // Removing the anchor synchronously can cancel the download in some engines.
   setTimeout(() => {
     link.remove()
     URL.revokeObjectURL(url)
   }, 1000)
 }
 
-function plugin(ctx) {
-  let state = loadState()
-  let integration
-
-  // Icon for the "Customize Project" context menu item
-  function CustomizeMenuIcon() {
+// Builds an SVG glyph node for a contextMenu.icon slot. Mirrors the pattern
+// used by @sevenjustin/dsh-session-delete so DSH renders it natively.
+function glyph(d) {
+  return function Glyph() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 16 16')
     svg.setAttribute('width', '16')
     svg.setAttribute('height', '16')
-    svg.setAttribute('viewBox', '0 0 24 24')
     svg.setAttribute('fill', 'none')
     svg.setAttribute('stroke', 'currentColor')
-    svg.setAttribute('stroke-width', '2')
+    svg.setAttribute('stroke-width', '1.5')
     svg.setAttribute('stroke-linecap', 'round')
     svg.setAttribute('stroke-linejoin', 'round')
     svg.setAttribute('aria-hidden', 'true')
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    path.setAttribute('d', 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7')
-    const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    path2.setAttribute('d', 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z')
+    path.setAttribute('d', d)
     svg.append(path)
-    svg.append(path2)
     return svg
   }
+}
 
-  ctx.slots.inject('contextMenu.icon', () =>
-    ctx.slots.register(
-      { name: 'contextMenu.icon', key: 'dsh-project-icons.edit' },
-      CustomizeMenuIcon,
-    ),
+function plugin(ctx) {
+  let state = loadState()
+  let integration
+
+  // Icon for the "Customize Project" context menu item: folder-with-wand.
+  // Matches the visual language of native menu items (Rename, Archive, Delete).
+  const CustomizeMenuIcon = glyph(
+    'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z',
   )
+
+  // Register contextMenu.icon slot safely: get slots, wrap in try/catch,
+  // use a generator function (required by DSH slot API).
+  const slots = ctx.slots !== undefined ? ctx.slots : ctx.get('slots')
+  if (slots !== undefined && slots !== null) {
+    try {
+      slots.inject('contextMenu.icon', function* () {
+        yield slots.register({ name: 'contextMenu.icon', key: 'dsh-project-icons.edit' }, CustomizeMenuIcon)
+      })
+    } catch (e) {
+      console.error('[dsh-project-icons] icon slot registration failed', e)
+    }
+  }
 
   const styleEl = document.createElement('style')
   styleEl.setAttribute('data-plugin-css', PLUGIN_ID)
@@ -114,7 +125,7 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__) {
   window.__ModuleLoader__.load({
     id: PLUGIN_ID,
     factory() {
-      return { inject: ['contextMenus'], apply }
+      return { inject: ['contextMenus', 'slots'], apply }
     },
   })
 }
