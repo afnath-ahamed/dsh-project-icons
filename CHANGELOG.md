@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Removed three files nothing consumed. `b64.txt` (331.7 KB) was a leftover base64 blob from an attempt to upload the social-preview banner; `scripts/check-grid.mjs` was a one-off layout probe now covered by the "Show more" regression test; `scripts/measure.mjs` was superseded by `scripts/profile.mjs`. Nothing published changed — the `files` allowlist never included them, the rebuilt `client.js` is byte-identical, and the suite passes.
+- Added `scripts/analysis/dead-files.mjs` and documented the brand assets and measurement scripts in CONTRIBUTING, so every tracked file now names its consumer.
+
 ## 0.2.4
 
 - **Fixed: typing an emoji and then pressing "Show more" cleared the input.** The emoji list had a click handler that reset the field on any click inside it, so paging looked like it discarded what you had typed. It now clears only when you actually pick an emoji from the grid, which is the one case where the text would contradict the selection.
