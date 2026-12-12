@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Documentation only. The status line no longer pins a version: it said `0.1.0 beta` in README, the landing page and the banner, which had been stale since v0.1.1. It now reads "public beta" and states which platforms are actually verified.
+- No code changes; `client.js` is byte-identical to 0.2.0.
+
 ## 0.2.0
 
 - **The full Lucide catalog: 1,543 icons** (up from 251 hand-picked ones). Lucide exports 1,743 names, of which 200 are aliases pointing at identical artwork, so each drawing appears once.
