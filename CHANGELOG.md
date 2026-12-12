@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+- **Fixed a visible break between pages in "Show more".** Each page was rendered into its own grid, so whenever a page boundary did not land on a full row the last row was left short and the next page started a fresh block, leaving a ragged row and a seam under it. Pages now append into a single grid, so rows flow continuously at any column count or window width.
+- Same fix applies to the emoji grid, which uses the shared paging code.
+- Added a test asserting that "Show more" keeps one grid and a uniform row pitch (measured at 41 px across rows before and after the page boundary).
+
 ## 0.2.2
 
 - **Emoji tab is ~50× faster.** Rendering all ~130 emoji at once cost **90 ms** on first paint, because every glyph has to be rasterised before the tab responds. The grid now page-renders 48 at a time with **Show more**, the same way the icon grid already worked: measured **90 ms → ~1.7 ms** with layout forced, so the number reflects what the user actually waits for.

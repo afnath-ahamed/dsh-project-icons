@@ -220,10 +220,13 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
     if (kind === 'image') draft.round = round
     refresh()
   }
-  function grid(items, emoji = false) {
-    const box = el('div', 'grid')
+  // Cells are appended into one grid so rows stay continuous across pages.
+  // A separate grid per "Show more" page leaves a ragged final row and a visible
+  // seam wherever the page boundary does not land on a full row.
+  function addCells(box, items, emoji = false) {
+    const kind = emoji ? 'emoji' : 'icon'
+    const first = box.children.length
     for (const value of items) {
-      const kind = emoji ? 'emoji' : 'icon'
       const cell = button('cell', emoji ? value : pretty(value), () => pick(kind, value))
       cell.tabIndex = -1
       cell.dataset[kind] = value
@@ -231,6 +234,15 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
       if (!emoji) cell.replaceChildren(render({ kind, value, color: null }, 20))
       box.append(cell)
     }
+    // Keep exactly one tab stop per grid: if the grid had none (first page or a
+    // page appended to an empty grid), make the first new cell focusable.
+    if (box.querySelector('[tabindex="0"]') === null && box.children[first] !== undefined) {
+      box.children[first].tabIndex = 0
+    }
+  }
+  function grid(items, emoji = false) {
+    const box = el('div', 'grid')
+    addCells(box, items, emoji)
     navigable(box)
     return box
   }
@@ -261,13 +273,15 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
         return
       }
       list.append(el('div', 'sub', `${fav ? t.favorites : cat.selectedOptions[0].textContent} · ${results.length}`))
+      const box = el('div', 'grid')
+      navigable(box)
       const more = button('more', t.more, () => appendPage(true))
-      list.append(more)
+      list.append(box, more)
       function appendPage(focus) {
-        const page = grid(results.splice(0, 72))
-        more.before(page)
+        const start = box.children.length
+        addCells(box, results.splice(0, 72))
         if (!results.length) more.remove()
-        if (focus) page.firstElementChild.focus()
+        if (focus && box.children[start] !== undefined) box.children[start].focus()
       }
       appendPage(false)
     }
@@ -286,13 +300,15 @@ export function openPicker({ title, style, state, save, backup, restore, lang, i
       list.replaceChildren()
       list.scrollTop = 0
       const items = emojiGroups.filter(c => !emojiGroup || emojiGroup === c[0]).flatMap(c => c[2].split(' '))
+      const box = el('div', 'grid')
+      navigable(box)
       const more = button('more', t.more, () => appendPage(true))
-      list.append(more)
+      list.append(box, more)
       function appendPage(focus) {
-        const page = grid(items.splice(0, 48), true)
-        more.before(page)
+        const start = box.children.length
+        addCells(box, items.splice(0, 48), true)
         if (!items.length) more.remove()
-        if (focus) page.firstElementChild.focus()
+        if (focus && box.children[start] !== undefined) box.children[start].focus()
       }
       appendPage(false)
     }

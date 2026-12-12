@@ -82,6 +82,28 @@ test('renders emoji a page at a time', async ({ page }) => {
   await page.keyboard.press('Escape')
 })
 
+// "Show more" used to render each page into its own grid, so whenever a page
+// boundary missed a full row the result was a ragged row plus a visible seam.
+// Pages must append into the same grid, keeping row pitch uniform.
+test('show more appends to one continuous grid', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=more]').click()
+
+  await expect(page.locator('.dpi-grid')).toHaveCount(1)
+  expect(await page.locator('.dpi-grid [data-icon]').count()).toBeGreaterThan(72)
+
+  const pitch = await page.evaluate(() => {
+    const tops = [...new Set(
+      [...document.querySelectorAll('.dpi-grid [data-icon]')]
+        .map(cell => Math.round(cell.getBoundingClientRect().top)),
+    )].sort((a, b) => a - b)
+    const gaps = tops.slice(1).map((top, i) => top - tops[i])
+    return { min: Math.min(...gaps), max: Math.max(...gaps) }
+  })
+  // Sub-pixel rounding can shift a row by a point; a seam would be far larger.
+  expect(pitch.max - pitch.min).toBeLessThanOrEqual(1)
+})
+
 test('searches and saves an icon', async ({ page }) => {
   await open(page)
   await page.locator('[data-dpi=search]').fill('rocket')
