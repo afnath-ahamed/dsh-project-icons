@@ -198,15 +198,27 @@ test.describe('end to end', () => {
 
   // A full localStorage must not look like a successful save, and must not
   // half-apply the choice to the sidebar.
+  //
+  // Shadow setItem on Storage.prototype, not on the localStorage instance:
+  // Object.defineProperty(localStorage, 'setItem', ...) reports success in
+  // Firefox but has no effect, because Firefox's localStorage is an exotic
+  // object that cannot be shadowed per instance. The prototype form fails the
+  // write in both engines, which is what this test needs.
   test('reports a storage failure instead of silently losing the choice', async ({ page }) => {
     await boot(page)
-    await page.evaluate(() => {
-      Object.defineProperty(localStorage, 'setItem', {
-        configurable: true,
-        value() { throw new DOMException('QuotaExceededError', 'QuotaExceededError') },
-      })
+    const broke = await page.evaluate(() => {
+      Storage.prototype.setItem = function () {
+        throw new DOMException('quota exceeded', 'QuotaExceededError')
+      }
+      let works = true
+      try { localStorage.setItem('probe', '1') } catch { works = false }
       window.plugin.run('workspace', { workspaceId: 'abc', displayTitle: 'My Project' }, 'customize')
+      return works
     })
+    // Guard against the test passing for the wrong reason: if the override did
+    // not actually break storage, the assertions below would be meaningless.
+    expect(broke, 'setItem override did not take effect in this engine').toBe(false)
+
     await page.locator('[data-dpi=search]').fill('rocket')
     await page.locator('[data-icon=rocket]').click()
     await page.locator('[data-dpi=save]').click()

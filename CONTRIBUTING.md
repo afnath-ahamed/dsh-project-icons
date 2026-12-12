@@ -24,6 +24,10 @@ not the bundle graph, tests, `package.json`, CI or docs. Run it before adding a
 script or asset: an unreferenced file is either dead, or it needs documenting
 here so the next person knows why it exists.
 
+`node scripts/analysis/inventory.mjs` prints what ships inside the plugin: icon
+count, emoji count and groups, preset colours and languages. Run it after
+changing the catalog so the numbers in the README and the landing page stay true.
+
 ## Brand assets
 
 - `icon.svg` — package icon, referenced by `package.json` and the README.
