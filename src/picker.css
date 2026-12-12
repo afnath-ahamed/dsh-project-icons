@@ -1,0 +1,91 @@
+dialog.dpi-picker {
+  color-scheme: inherit;
+  --dpi-bg: light-dark(#fff, #202126);
+  --dpi-ink: light-dark(#202331, #f2f3f7);
+  --dpi-soft: light-dark(#f4f5f9, #2a2b33);
+  --dpi-line: light-dark(#e1e3ea, #41424b);
+  --dpi-muted: light-dark(#636879, #afb3c4);
+  --dpi-brand: light-dark(#5046ce, #b1aaff);
+  --dpi-tint: light-dark(#edeaff, #373552);
+  --dpi-pad: clamp(12px, 4vw, 22px);
+  box-sizing: border-box; position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(530px, 96vw); max-width: 96vw; max-height: 95dvh;
+  border-radius: 20px; border: 1px solid var(--dpi-line); color: var(--dpi-ink); background: var(--dpi-bg);
+  box-shadow: 0 22px 74px #0003, 0 3px 12px #0001;
+  font: 400 14px/1.45 system-ui, sans-serif; text-align: start;
+  overscroll-behavior: contain; scrollbar-width: thin; overflow: auto;
+}
+dialog.dpi-picker::backdrop { background: rgb(14 16 27 / 48%); backdrop-filter: blur(3px) }
+dialog.dpi-picker * { box-sizing: border-box }
+dialog.dpi-picker [hidden] { display: none !important }
+.dpi-picker .dpi-body { display: flex; flex-direction: column; gap: 12px; padding: 16px var(--dpi-pad) 0 }
+.dpi-picker .dpi-row, .dpi-picker .dpi-hero, .dpi-picker .dpi-tools, .dpi-picker .dpi-round-label { display: flex; gap: 8px; align-items: center }
+.dpi-picker .dpi-grow { min-width: 0; flex: 1 }
+.dpi-picker h2 { font: 650 17px/1.25 system-ui, sans-serif; letter-spacing: -.02em; margin: 0 }
+.dpi-picker :where(button, select, input:not([type=checkbox])) {
+  margin: 0; color: inherit; background: var(--dpi-bg); font: inherit; min-width: 0;
+  padding: 6px 10px; border: 1px solid var(--dpi-line); border-radius: 9px; min-height: 34px;
+}
+.dpi-picker :is(button, select, input[type=color]) { cursor: pointer }
+.dpi-picker :is(button, select):hover { background: var(--dpi-soft); border-color: var(--dpi-muted) }
+.dpi-picker button { font-weight: 500 }
+.dpi-picker button:disabled { opacity: .5; cursor: not-allowed }
+.dpi-picker :is(button, select, input):focus-visible { outline: 2px solid var(--dpi-brand); outline-offset: 1px }
+.dpi-picker :is(.dpi-language, .dpi-category) { font-size: 13px; max-width: 44% }
+.dpi-picker :is(.dpi-close, .dpi-favorite) { font: 24px/1 system-ui, sans-serif; background: transparent; border: 0; padding: 3px; width: 34px; color: var(--dpi-muted) }
+.dpi-picker .dpi-close:hover, .dpi-picker .dpi-favorite:hover { color: var(--dpi-brand) }
+.dpi-picker .dpi-favorite[aria-pressed=true] { color: light-dark(#ae6600, #ffc650) }
+.dpi-picker .dpi-hero { border-radius: 14px; background: linear-gradient(105deg,var(--dpi-tint),var(--dpi-soft)); gap: 14px; padding: 12px 14px }
+.dpi-picker .dpi-preview { width: 50px; height: 50px; border-radius: 13px; display: grid; place-items: center; background: var(--dpi-bg); box-shadow: 0 2px 5px #0001 }
+.dpi-picker :is(.dpi-name, .dpi-caption) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.dpi-picker .dpi-name { font-size: 16px }
+.dpi-picker .dpi-caption { font-size: 13px; color: var(--dpi-muted); text-transform: capitalize }
+.dpi-picker .dpi-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--dpi-soft); padding: 4px; border-radius: 12px; gap: 2px }
+.dpi-picker .dpi-mode { background: transparent; border: 0; color: var(--dpi-muted); padding: 5px 1px; font-size: 13px; min-height: 30px }
+.dpi-picker .dpi-mode[aria-pressed=true] { background: var(--dpi-bg); color: var(--dpi-brand); box-shadow: 0 1px 4px #0002; font-weight: 650 }
+.dpi-picker .dpi-panel { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr) }
+.dpi-picker :is(.dpi-search, .dpi-emoji-input) { flex: 1 }
+.dpi-picker .dpi-list { height: clamp(145px, 27dvh, 250px); overflow: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: 3px }
+.dpi-picker .dpi-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(38px,1fr)); gap: 3px }
+.dpi-picker .dpi-grid + .dpi-grid { margin-top: 3px }
+.dpi-picker .dpi-cell { display: grid; place-items: center; border: 1px solid transparent; padding: 0; height: 38px; font-size: 21px; color: var(--dpi-ink) }
+.dpi-picker .dpi-cell:hover { border-color: var(--dpi-line) }
+.dpi-picker .dpi-cell[aria-pressed=true] { background: var(--dpi-tint); color: var(--dpi-brand); border-color: var(--dpi-brand) }
+.dpi-picker .dpi-sub { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dpi-muted); font-weight: 650; margin: 3px 0 5px }
+.dpi-picker .dpi-grid + .dpi-sub { margin-top: 10px }
+.dpi-picker .dpi-more { display: block; margin: 10px auto 4px; color: var(--dpi-brand) }
+.dpi-picker .dpi-empty { text-align: center; max-width: 32ch; margin: 30px auto; color: var(--dpi-muted) }
+.dpi-picker .dpi-drop { padding: 42px 10px; border: 2px dashed var(--dpi-line); font-weight: 650; color: var(--dpi-brand); font-size: 16px }
+.dpi-picker .dpi-over { background: var(--dpi-tint); border-color: var(--dpi-brand) }
+.dpi-picker .dpi-hint { display: block; color: var(--dpi-muted); font-size: 13px; font-weight: 400; margin-top: 3px }
+.dpi-picker .dpi-round-label { cursor: pointer; width: fit-content; accent-color: var(--dpi-brand) }
+.dpi-picker .dpi-colors { border-top: 1px solid var(--dpi-line); padding-top: 10px }
+.dpi-picker input.dpi-hex { width: 93px; font: 13px/1.2 monospace }
+.dpi-picker input.dpi-color { padding: 2px; width: 36px; height: 34px }
+.dpi-picker .dpi-swatches { display: grid; grid-template-columns: repeat(14, 1fr); gap: 7px; margin: 9px 3px 4px }
+.dpi-picker .dpi-swatch { position: relative; width: 100%; max-width: 28px; min-height: 0; aspect-ratio: 1; border-radius: 50%; border: 1px solid #80808045; padding: 0; font-size: 16px; line-height: 1 }
+.dpi-picker .dpi-swatch[aria-pressed=true] { box-shadow: 0 0 0 2px var(--dpi-bg), 0 0 0 4px var(--dpi-ink) }
+.dpi-picker .dpi-swatch[aria-pressed=true]:not([data-color=''])::after { content: ''; inset: 35%; position: absolute; background: white; border-radius: 50%; box-shadow: 0 1px 3px #0009 }
+.dpi-picker .dpi-tools { flex-wrap: wrap; gap: 4px 16px }
+.dpi-picker .dpi-tools button { font-size: 12px; color: var(--dpi-muted); border: none; padding: 2px 0; min-height: 24px }
+.dpi-picker .dpi-tools button:hover { color: var(--dpi-brand); text-decoration: underline; background: none }
+.dpi-picker footer.dpi-row { position: sticky; bottom: 0; background: var(--dpi-bg); padding: 12px 0 16px; border-top: 1px solid var(--dpi-line) }
+.dpi-picker .dpi-reset { margin-right: auto; color: var(--dpi-muted); border-color: transparent }
+.dpi-picker .dpi-save { padding-inline: 20px; background: #5348d2; color: white; border-color: transparent; font-weight: 600 }
+.dpi-picker .dpi-save:hover { background: #4539b8; border-color: transparent }
+.dpi-picker .dpi-notice:not(:empty) { position: sticky; bottom: 0; background: var(--dpi-soft); padding: 8px var(--dpi-pad); overflow-wrap: anywhere; font-size: 13px }
+.dpi-picker .dpi-error { color: light-dark(#af2538, #ffa2ad) }
+@media (max-width: 460px) {
+  .dpi-picker .dpi-swatches { grid-template-columns: repeat(10,1fr) }
+  .dpi-picker .dpi-mode { font-size: 12px }
+  .dpi-picker .dpi-body { gap: 10px }
+}
+@media (max-height: 730px) {
+  .dpi-picker .dpi-body { gap: 8px; padding-top: 10px }
+  .dpi-picker .dpi-hero { padding-block: 6px }
+  .dpi-picker .dpi-list { height: clamp(115px, 24dvh, 169px) }
+}
+@media (forced-colors: active) {
+  .dpi-picker [aria-pressed=true] { border: 2px solid Highlight }
+  .dpi-picker .dpi-swatch { forced-color-adjust: none }
+}

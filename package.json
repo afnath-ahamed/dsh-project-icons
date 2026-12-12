@@ -1,0 +1,66 @@
+{
+  "name": "dsh-project-icons",
+  "version": "0.1.0",
+  "description": "Project icons, colors and images for every DeepSeek Harness workspace, without replacing the native sidebar.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.2.2-rc.5"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "workspace",
+    "project",
+    "icons",
+    "sidebar",
+    "customization"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "esbuild src/client.js --bundle --format=iife --platform=browser --target=chrome120 --loader:.css=text --outfile=client.js --minify",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "verify": "npm run test && npm run build && npm run test:browser && npm pack --dry-run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.0",
+    "lucide": "^0.468.0",
+    "vitest": "^2.1.0"
+  }
+}

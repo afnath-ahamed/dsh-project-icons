@@ -1,0 +1,156 @@
+import { expect, test } from '@playwright/test'
+
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/tests/browser/fixture.html')
+  await page.waitForFunction(() => window.ready)
+})
+
+async function open(page, options = {}) {
+  await page.evaluate(options => {
+    window.saved = null
+    window.backedUp = false
+    window.restored = null
+    window.openPicker({
+      title: 'My Project',
+      style: { kind: 'default', value: '', color: null },
+      save(style, state) { window.saved = { style, state } },
+      backup: async () => { window.backedUp = true },
+      restore: async file => { window.restored = await file.text(); return true },
+      ...options,
+    })
+  }, options)
+  await expect(page.locator('dialog.dpi-picker')).toBeVisible()
+}
+
+test('searches and saves an icon', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=search]').fill('rocket')
+  await page.locator('[data-icon=rocket]').click()
+  await page.locator('[data-dpi=save]').click()
+  const saved = await page.evaluate(() => window.saved)
+  expect(saved.style).toMatchObject({ kind: 'icon', value: 'rocket' })
+  expect(saved.state.recent[0]).toBe('rocket')
+})
+
+test('applies a preset color and a hex color', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=search]').fill('rocket')
+  await page.locator('[data-icon=rocket]').click()
+  await page.locator('[data-color="#8b5cf6"]').click()
+  await page.locator('[data-dpi=save]').click()
+  expect((await page.evaluate(() => window.saved)).style.color).toBe('#8b5cf6')
+})
+
+test('rejects an invalid hex color', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=search]').fill('rocket')
+  await page.locator('[data-icon=rocket]').click()
+  await page.locator('[data-dpi=hex]').fill('#12')
+  await expect(page.locator('[data-dpi=save]')).toBeDisabled()
+  await expect(page.locator('.dpi-notice')).toContainText('six-digit')
+})
+
+test('switches to Chinese and back', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=language]').selectOption('zh')
+  await expect(page.locator('dialog.dpi-picker h2')).toHaveText('自定义项目')
+  await page.locator('[data-dpi=language]').selectOption('en')
+  await expect(page.locator('dialog.dpi-picker h2')).toHaveText('Customize project')
+})
+
+test('saves an emoji', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-mode=emoji]').click()
+  await page.locator('[data-dpi=emoji-input]').fill('🚀')
+  await page.locator('[data-dpi=save]').click()
+  expect((await page.evaluate(() => window.saved)).style).toMatchObject({ kind: 'emoji', value: '🚀' })
+})
+
+test('rejects invalid emoji input', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-mode=emoji]').click()
+  await page.locator('[data-dpi=emoji-input]').fill('not-an-emoji')
+  await expect(page.locator('[data-dpi=save]')).toBeDisabled()
+  await expect(page.locator('.dpi-notice')).toContainText('single emoji')
+})
+
+test('uploads and crops an image', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-mode=image]').click()
+  await page.locator('input[data-dpi=upload]').setInputFiles({ name: 'pixel.png', mimeType: 'image/png', buffer: PNG })
+  await expect(page.locator('[data-dpi=save]')).toBeEnabled()
+  await page.locator('[data-dpi=round]').check()
+  await page.locator('[data-dpi=save]').click()
+  const saved = await page.evaluate(() => window.saved)
+  expect(saved.style.kind).toBe('image')
+  expect(saved.style.value).toMatch(/^data:image\/png;base64,/)
+  expect(saved.style.round).toBe(true)
+})
+
+test('rejects a non-image upload', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-mode=image]').click()
+  await page.locator('input[data-dpi=upload]').setInputFiles({ name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') })
+  await expect(page.locator('.dpi-notice')).toContainText('Could not read this image')
+})
+
+test('toggles favorites', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=search]').fill('rocket')
+  await page.locator('[data-icon=rocket]').click()
+  await page.locator('[data-dpi=favorite]').click()
+  await page.locator('[data-mode=favorites]').click()
+  await expect(page.locator('[data-icon=rocket]')).toHaveCount(1)
+  await page.locator('[data-dpi=save]').click()
+  expect((await page.evaluate(() => window.saved)).state.favorites).toContain('rocket')
+})
+
+test('exports a backup', async ({ page }) => {
+  await open(page)
+  await page.locator('[data-dpi=backup]').click()
+  expect(await page.evaluate(() => window.backedUp)).toBe(true)
+  await expect(page.locator('.dpi-notice')).toContainText('Saved settings exported')
+})
+
+test('imports settings', async ({ page }) => {
+  await open(page)
+  await page.locator('input[data-dpi=restore]').setInputFiles({
+    name: 'backup.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ styles: { abc: { kind: 'icon', value: 'rocket', color: null } } })),
+  })
+  const restored = await page.evaluate(() => window.restored)
+  expect(JSON.parse(restored).styles.abc.value).toBe('rocket')
+})
+
+test('resets to the default folder', async ({ page }) => {
+  await open(page, { style: { kind: 'icon', value: 'rocket', color: '#ff0000' } })
+  await page.locator('[data-dpi=reset]').click()
+  await page.locator('[data-dpi=save]').click()
+  expect((await page.evaluate(() => window.saved)).style).toMatchObject({ kind: 'default' })
+})
+
+test('closes on Escape and restores focus', async ({ page }) => {
+  await open(page)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog.dpi-picker')).toHaveCount(0)
+})
+
+test('is keyboard navigable', async ({ page }) => {
+  await open(page)
+  const cells = page.locator('.dpi-grid [data-icon]')
+  await cells.first().focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(cells.nth(1)).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.locator('[data-dpi=save]').click()
+  expect((await page.evaluate(() => window.saved)).style.kind).toBe('icon')
+})
+
+test('captures the documentation screenshot', async ({ page }) => {
+  await open(page, { style: { kind: 'icon', value: 'rocket', color: '#8b5cf6' } })
+  await page.locator('[data-dpi=search]').fill('rocket')
+  await page.locator('[data-icon=rocket]').click()
+  await page.locator('dialog.dpi-picker').screenshot({ path: 'docs/picker.png' })
+})

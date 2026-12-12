@@ -1,0 +1,6 @@
+# dsh-project-icons ships its own patch so `dsh plugin add` needs no manual
+# profile edit. Manual fallback: insert the same row in the profile's
+# cordis.patch.yml.
+- insert:
+    - id: dsh-project-icons
+      name: dsh-project-icons

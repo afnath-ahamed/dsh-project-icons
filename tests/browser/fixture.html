@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Picker fixture</title>
+  <link rel="stylesheet" href="/src/picker.css">
+</head>
+<body>
+  <script type="module">
+    import { openPicker } from '/src/picker.js'
+    import { renderStyle } from '/src/render.js'
+    import { ICON_NAMES } from '/src/icons.js'
+    import { defaultState } from '/src/storage.js'
+    window.openPicker = options => openPicker({ icons: ICON_NAMES, render: renderStyle, lang: 'en', state: defaultState(), ...options })
+    window.ready = true
+  </script>
+</body>
+</html>

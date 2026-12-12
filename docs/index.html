@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH Project Icons — workspace icons for DeepSeek Harness</title>
+  <meta name="description" content="An offline DeepSeek Harness plugin that gives every workspace its own icon, color or image without replacing the native sidebar.">
+  <style>
+    :root { color-scheme: dark; --bg:#0f0e17; --card:#1b1a26; --text:#f3f1ff; --muted:#a9a4c2; --accent:#8b5cf6; --mint:#63e6d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 64px 24px 96px; }
+    .hero { display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+    .hero svg { width:96px; height:96px; flex:none; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin:0 0 8px; letter-spacing:-0.02em; }
+    .tag { color:var(--muted); font-size:1.15rem; margin:0; }
+    .actions { display:flex; gap:12px; margin:28px 0 48px; flex-wrap:wrap; }
+    a.button { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--accent); color:white; text-decoration:none; font-weight:600; }
+    a.ghost { background:transparent; border:1px solid #3b3750; }
+    h2 { margin-top:48px; font-size:1.4rem; }
+    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background:var(--card); border:1px solid #2a2838; border-radius:16px; padding:18px 20px; }
+    .card h3 { margin:0 0 6px; font-size:1rem; color:var(--mint); }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    img.shot { width:100%; max-width:640px; border-radius:14px; border:1px solid #2a2838; display:block; margin:24px 0; }
+    code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+    pre { background:var(--card); border:1px solid #2a2838; padding:14px 18px; border-radius:12px; overflow:auto; }
+    footer { color:var(--muted); font-size:.9rem; margin-top:64px; border-top:1px solid #2a2838; padding-top:20px; }
+    a { color:var(--mint); }
+  </style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <svg viewBox="0 0 96 96" role="img" aria-label="DSH Project Icons">
+      <defs>
+        <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4432BC"/><stop offset="1" stop-color="#201C59"/></linearGradient>
+        <linearGradient id="cover" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#94F9ED"/><stop offset="1" stop-color="#37D6C4"/></linearGradient>
+      </defs>
+      <rect width="96" height="96" rx="23" fill="url(#tile)"/>
+      <path fill="#C1B7FF" d="M15 64V30a8 8 0 0 1 8-8h14q4 0 7 3l6 6h21a8 8 0 0 1 8 8v25Z"/>
+      <path fill="#7163E7" d="m15 44 52-20a5 5 0 0 1 7 5v34H15Z"/>
+      <path fill="url(#cover)" d="M15 43q0-5 5-5h56a6 6 0 0 1 6 7l-4 22a9 9 0 0 1-9 8H24a9 9 0 0 1-9-9Z"/>
+      <path fill="#27215D" d="M48 41c3 10 5 12 15 15-10 3-12 5-15 15-3-10-5-12-15-15 10-3 12-5 15-15Z"/>
+    </svg>
+    <div>
+      <h1>DSH Project Icons</h1>
+      <p class="tag">Give every DeepSeek Harness workspace its own icon, color or image.</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="button" href="#install">Install</a>
+    <a class="button ghost" href="../README.md">Documentation</a>
+  </div>
+
+  <img class="shot" src="picker.png" alt="The DSH Project Icons customization dialog">
+
+  <h2>Why</h2>
+  <div class="grid">
+    <div class="card"><h3>251 icons</h3><p>Searchable Lucide icons with categories and synonyms.</p></div>
+    <div class="card"><h3>Colors, emoji, images</h3><p>Preset swatches, hex colors, emoji, or your own PNG, JPEG or WebP.</p></div>
+    <div class="card"><h3>Native sidebar</h3><p>Only the folder glyph changes; menus, clicks and titles stay untouched.</p></div>
+    <div class="card"><h3>Private by design</h3><p>Offline, no telemetry, no conversation access. Preferences stay in localStorage.</p></div>
+    <div class="card"><h3>Bilingual</h3><p>English and Simplified Chinese, following the Harness language.</p></div>
+    <div class="card"><h3>Open source</h3><p>MIT licensed, with unit and browser tests.</p></div>
+  </div>
+
+  <h2 id="install">Install</h2>
+  <p>In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:</p>
+  <pre>dsh-project-icons</pre>
+  <p>Then restart Harness and customize a project from its <strong>⋯</strong> menu.</p>
+
+  <footer>
+    <p>DSH Project Icons is an independent community plugin, not an official DeepSeek product. Status: 0.1.0 beta, tested on DSH 0.2.2-rc.5 (Windows Desktop).</p>
+  </footer>
+</main>
+</body>
+</html>
