@@ -1,10 +1,28 @@
-<img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="64" height="64" alt="DSH Project Icons 图标">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="112" height="112" alt="DSH Project Icons 图标">
+</p>
 
-# DSH Project Icons
+<h1 align="center">DSH Project Icons</h1>
 
-为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。
+<p align="center">为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。</p>
 
-[English](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md) · **简体中文**
+<p align="center">
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md">English</a> · <strong>简体中文</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest"><img src="https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&amp;label=release&amp;color=e05d44" alt="GitHub 最新版本"></a>
+  <a href="https://www.npmjs.com/package/dsh-project-icons"><img src="https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&amp;logo=npm&amp;label=downloads&amp;color=4c1" alt="npm 每月下载量"></a>
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-e05d44?style=flat-square" alt="MIT 许可证"></a>
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions"><img src="https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&amp;logo=github" alt="GitHub 讨论区"></a>
+</p>
+
+<p align="center">
+  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">网站</a> ·
+  <a href="#快速开始">安装</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">更新日志</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">贡献指南</a>
+</p>
 
 **公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` 上验证。
 
@@ -72,8 +90,6 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 再在另一个终端运行 `node scripts/profile.mjs`。
 
 ## 帮助与贡献
-
-[npm](https://www.npmjs.com/package/dsh-project-icons) · [网站](https://afnath-ahamed.github.io/dsh-project-icons/) · [更新日志](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md)
 
 - [报告问题或建议功能](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose)。
 - [到讨论区提问](https://github.com/afnath-ahamed/dsh-project-icons/discussions)。
