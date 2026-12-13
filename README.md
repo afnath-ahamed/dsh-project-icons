@@ -24,6 +24,10 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons banner showing workspace customization features and the installation path">
+</p>
+
 **Public beta** · Tested with DeepSeek Harness `0.2.2-rc.5` on Windows Desktop.
 
 ## Quick start
