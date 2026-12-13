@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="96" height="96" alt="DSH Project Icons logo">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="96" height="96" alt="DSH Project Icons logo">
 </p>
 
 <h1 align="center">DSH Project Icons</h1>
@@ -14,7 +14,9 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">Discussions</a>
 </p>
 
-![The customization dialog](docs/picker.png)
+![Demo: Open Customize Project, choose a teal rocket, and save it to the sidebar](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+
+*Recorded with the plugin’s browser test fixture.* [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
 
 DSH Project Icons is a small, offline plugin for the DeepSeek Harness sidebar. It
 keeps the native sidebar and only replaces the folder glyph of the projects you

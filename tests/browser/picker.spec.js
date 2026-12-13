@@ -244,7 +244,13 @@ test('is keyboard navigable', async ({ page }) => {
   expect((await page.evaluate(() => window.saved)).style.kind).toBe('icon')
 })
 
-test('captures the documentation screenshot', async ({ page }) => {
+// This writes a tracked file rather than asserting anything, so it has to be
+// reproducible. Chromium and Firefox rasterise the dialog differently (their
+// font stacks differ), so with the test on both, whichever ran last won and the
+// working tree came back dirty after every run. Pin the artefact to Chromium,
+// which is also the browser CI captures it with.
+test('captures the documentation screenshot', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'docs/picker.png is captured from Chromium only')
   await open(page, { style: { kind: 'icon', value: 'rocket', color: '#8b5cf6' } })
   await page.locator('[data-dpi=search]').fill('rocket')
   await page.locator('[data-icon=rocket]').click()

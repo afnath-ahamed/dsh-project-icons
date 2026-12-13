@@ -76,7 +76,47 @@ test.describe('end to end', () => {
     const row = page.locator('[data-row-key="workspace:abc"]')
     await expect(row.locator('[data-dsh-project-icon-wrapper] svg')).toHaveCount(1)
     expect(await row.locator('[data-dsh-project-icon-wrapper] svg').getAttribute('stroke')).toBe('#8b5cf6')
-    await expect(row.locator('svg.native')).toHaveAttribute('data-dsh-project-hidden', '')
+    await expect(row.locator('svg.native')).toBeHidden()
+  })
+
+  // Regression for 0.2.4/0.2.5: the plugin marked the native folder glyph with
+  // data-dsh-project-hidden but shipped no CSS rule to act on it, so the folder
+  // and the custom icon were both drawn. Check the computed style *and* that a
+  // rule exists to produce it: toBeHidden() can pass for unrelated reasons (a
+  // zero-size or detached node), which is exactly how that release slipped by.
+  test('the hidden attribute is backed by CSS that outranks the sidebar', async ({ page }) => {
+    await boot(page, { styles: JSON.stringify({ styles: { abc: { kind: 'icon', value: 'rocket', color: '#ff0000' } } }) })
+    await expect(page.locator('[data-row-key="workspace:abc"] [data-dsh-project-icon-wrapper]')).toHaveCount(1)
+
+    // Stand in for DSH's own sidebar CSS, with a more specific selector and
+    // later source order than the plugin's rule. The fix leans on !important,
+    // so it has to win regardless of either.
+    await page.addStyleTag({ content: '#sidebar div[data-row-key] span svg.native { display: inline-block }' })
+
+    const probe = await page.evaluate(() => {
+      const row = document.querySelector('[data-row-key="workspace:abc"]')
+      const native = row.querySelector('svg[data-dsh-project-hidden]')
+      const custom = row.querySelector('[data-dsh-project-icon-wrapper] svg')
+      const rules = []
+      for (const sheet of document.styleSheets) {
+        let cssRules
+        try { cssRules = sheet.cssRules } catch { continue }
+        for (const rule of cssRules) {
+          if (rule.selectorText && rule.selectorText.includes('data-dsh-project-hidden')) rules.push(rule.cssText)
+        }
+      }
+      return {
+        display: native ? getComputedStyle(native).display : null,
+        custom: custom ? getComputedStyle(custom).display : null,
+        rules,
+      }
+    })
+
+    // Without the rule the attribute is purely decorative and the bug is back.
+    expect(probe.rules.join(' '), 'no CSS rule consumes data-dsh-project-hidden').toContain('display: none')
+    expect(probe.display).toBe('none')
+    // Exactly one glyph may remain: the custom one.
+    expect(probe.custom).not.toBe('none')
   })
 
   test('persists across a reload', async ({ page }) => {
@@ -120,7 +160,7 @@ test.describe('end to end', () => {
     await page.locator('[data-dpi=save]').click()
 
     await expect(page.locator('[data-row-key="workspace:abc"] [data-dsh-project-icon-wrapper]')).toHaveCount(0)
-    await expect(page.locator('[data-row-key="workspace:abc"] svg.native')).not.toHaveAttribute('data-dsh-project-hidden', '')
+    await expect(page.locator('[data-row-key="workspace:abc"] svg.native')).toBeVisible()
   })
 
   test('favourites and search filter the grid', async ({ page }) => {

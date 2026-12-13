@@ -1,15 +1,20 @@
 # Changelog
 
+## 0.2.6
+
+- **Fixed: the original folder glyph stayed visible beside a custom icon.** 0.2.4 and 0.2.5 marked the native glyph with `data-dsh-project-hidden` but shipped no CSS rule to act on it, so the folder and your icon were drawn on top of each other. The rule that consumes the attribute now ships with the plugin.
+- Added a logo and a short demo of choosing an icon and a color to both READMEs, loaded from absolute image URLs so the npm package page can display them too. The demo GIF is downscaled to 600 px and 64 colours — 1.5 MB → 737 KB — so opening the README does not cost a megabyte and a half.
+- Added a regression test that pins the fix to the CSS rule rather than to the attribute: it reads the computed `display`, asserts a rule consuming `data-dsh-project-hidden` exists, and runs it against a deliberately more specific sidebar rule so a dropped `!important` fails too. Verified to fail when the rule is removed.
+- The README screenshot is now captured from Chromium only. It is a tracked file that the suite writes, and because the two browsers rasterise the dialog differently (their font stacks differ), whichever ran last won and the working tree came back dirty after every run.
+- Documented the demo GIF's encoding recipe in CONTRIBUTING; it is the largest tracked asset and was previously unreproducible.
+
 ## 0.2.5
 
 - The README "Website" link now points at the deployed site (`https://afnath-ahamed.github.io/dsh-project-icons/`) instead of a relative path to `docs/index.html`. That relative path resolved to raw source on npm, so the link went nowhere useful for anyone reading the package page. Added a Discussions link too.
-- Documentation only; `client.js` is byte-identical to 0.2.4.
-
-## Unreleased
-
 - Removed three files nothing consumed. `b64.txt` (331.7 KB) was a leftover base64 blob from an attempt to upload the social-preview banner; `scripts/check-grid.mjs` was a one-off layout probe now covered by the "Show more" regression test; `scripts/measure.mjs` was superseded by `scripts/profile.mjs`. Nothing published changed — the `files` allowlist never included them, the rebuilt `client.js` is byte-identical, and the suite passes.
 - Added `scripts/analysis/dead-files.mjs` and documented the brand assets and measurement scripts in CONTRIBUTING, so every tracked file now names its consumer.
 - Stopped the performance tests from asserting wall-clock budgets. They failed on CI with "expected 220 to be less than 120" for work that takes ~2 ms locally, then passed on a re-run of the same commit — a flaky test is worse than none, because it teaches you to ignore red. They now assert structure instead (one page of 72 icons, one page of 48 emoji, "Show more" appends), which catches the regression they exist for regardless of machine speed. Timings live in `scripts/profile.mjs`, where a quiet machine can be used deliberately.
+- Documentation and tests only; `client.js` is byte-identical to 0.2.4.
 
 ## 0.2.4
 

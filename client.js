@@ -1,4 +1,6 @@
-(()=>{var b1=`dialog.dpi-picker {
+(()=>{var b1=`[data-row-key^="workspace:"] > * > svg[data-dsh-project-hidden] { display: none !important }
+
+dialog.dpi-picker {
   color-scheme: inherit;
   --dpi-bg: light-dark(#fff, #202126);
   --dpi-ink: light-dark(#202331, #f2f3f7);

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="96" height="96" alt="DSH Project Icons 图标">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="96" height="96" alt="DSH Project Icons 图标">
 </p>
 
 <h1 align="center">DSH Project Icons</h1>
@@ -14,7 +14,9 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">讨论</a>
 </p>
 
-![自定义对话框](docs/picker.png)
+![演示：打开「自定义项目」，选择青绿色火箭图标并保存到侧栏](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+
+*使用插件的浏览器测试环境录制。* [查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
 
 DSH Project Icons 是一个小巧、离线的 DeepSeek Harness 侧栏插件。它保留原生侧栏，
 只替换你自定义过的项目的文件夹图标，其余内容完全由 DSH 渲染。

@@ -32,12 +32,28 @@ changing the catalog so the numbers in the README and the landing page stay true
 
 - `icon.svg` — package icon, referenced by `package.json` and the README.
 - `docs/picker.png` — the customization dialog screenshot shown in the README
-  and on the landing page. Regenerate it with `npm run test:browser` (the last
-  browser test captures it).
+  and on the landing page. Regenerate it with `npm run test:browser`; the last
+  browser test captures it, pinned to Chromium so the file does not change
+  depending on which browser happened to run.
 - `docs/banner.svg` — source for the wide banner. Rendered to `docs/banner.png`
   by `node scripts/banner-to-png.mjs`; the PNG is uploaded by hand under
   **Settings → Social preview** so shared links show the banner. Both files are
   kept for that purpose and are not displayed in the README.
+- `docs/logo.png` — 2× raster of `icon.svg`, displayed at 96 px in both READMEs
+  so the header stays sharp on high-density screens.
+- `docs/demo.gif` — the README demo, re-encoded from a screen recording of the
+  browser fixture. It is by far the largest tracked asset, so it is downscaled to
+  600 px and 64 colours; regenerate it with:
+
+  ```sh
+  ffmpeg -i recording.gif -vf "fps=8,scale=600:-1:flags=lanczos,palettegen=max_colors=64:stats_mode=diff" palette.png
+  ffmpeg -i recording.gif -i palette.png \
+    -lavfi "fps=8,scale=600:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5" docs/demo.gif
+  ```
+
+  `stats_mode=diff` is what keeps it small: it weights the palette by what moves,
+  which suits a UI demo whose background is nearly static. Without it the same
+  settings cost ~860 KB instead of ~737 KB.
 
 ## Measurement scripts
 
