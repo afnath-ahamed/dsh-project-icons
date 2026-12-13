@@ -3,6 +3,14 @@
   "version": "0.2.6",
   "description": "Project icons, colors and images for every DeepSeek Harness workspace, without replacing the native sidebar.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afnath-ahamed/dsh-project-icons.git"
+  },
+  "homepage": "https://afnath-ahamed.github.io/dsh-project-icons/",
+  "bugs": {
+    "url": "https://github.com/afnath-ahamed/dsh-project-icons/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22",

@@ -14,6 +14,8 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">讨论</a>
 </p>
 
+**在 DeepSeek Harness 中安装：** 打开 **插件 → 添加插件**，输入 `dsh-project-icons`，安装后重启 Harness。
+
 ![演示：打开「自定义项目」，选择青绿色火箭图标并保存到侧栏](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
 *使用插件的浏览器测试环境录制。* [查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。

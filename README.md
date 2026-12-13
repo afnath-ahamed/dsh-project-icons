@@ -14,6 +14,8 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">Discussions</a>
 </p>
 
+**Install in DeepSeek Harness:** Open **Plugins → Add plugin**, enter `dsh-project-icons`, install, and restart Harness.
+
 ![Demo: Open Customize Project, choose a teal rocket, and save it to the sidebar](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
 *Recorded with the plugin’s browser test fixture.* [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
