@@ -4,126 +4,99 @@
 
 <h1 align="center">DSH Project Icons</h1>
 
-<p align="center">Give every DeepSeek Harness workspace its own icon, color or image.</p>
+<p align="center">Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.</p>
 
 <p align="center">
-  <a href="README.zh-CN.md">中文</a> ·
-  <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
-  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions">Discussions</a>
+  <strong>English</strong> · <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md">简体中文</a>
 </p>
 
-**Install in DeepSeek Harness:** Open **Plugins → Add plugin**, enter `dsh-project-icons`, install, and restart Harness.
+<p align="center">
+  <a href="#quick-start">Install</a> ·
+  <a href="#demo">Demo</a> ·
+  <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
+  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">Changelog</a>
+</p>
 
-![Demo: Open Customize Project, choose a teal rocket, and save it to the sidebar](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+> **Public beta.** Tested with DeepSeek Harness `0.2.2-rc.5` on Windows Desktop.
 
-*Recorded with the plugin’s browser test fixture.* [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
+## Demo
 
-DSH Project Icons is a small, offline plugin for the DeepSeek Harness sidebar. It
-keeps the native sidebar and only replaces the folder glyph of the projects you
-customize. Everything else stays exactly as DSH rendered it.
+![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-> **Status: public beta.** Tested against DSH `0.2.2-rc.5` on Windows Desktop.
-> Other versions and platforms are not yet verified.
+Recorded with the plugin’s browser test fixture.
+[View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
+
+## Quick start
+
+1. In DeepSeek Harness, open **Plugins → Add plugin**.
+2. Enter `dsh-project-icons`, install it, and restart Harness.
+3. Open a workspace’s **⋯** menu and choose **Customize Project**.
+4. Pick an icon, color, emoji, or image and click **Save**.
+
+To restore the default folder icon, open **Customize Project**, choose **Reset**,
+and click **Save**.
 
 ## Features
 
-- **1,543 built-in icons** with search, synonyms and categories — the whole Lucide set, with aliases deduplicated.
-- **Icon colors** — 40 preset swatches, a native color picker or a hex value.
-- **Emoji** as a project icon.
-- **Your own image** (PNG, JPEG or WebP), cropped to a square on your device and
-  stored as a 64×64 thumbnail. Optional circular crop.
-- **Favorites and recent icons** for quick reuse.
-- **Export / import** your settings as JSON.
-- **English and Simplified Chinese**, following the Harness language with a manual override.
-- **Offline and private** — no network requests, no telemetry, no access to conversations.
-
-## Install
-
-From the DeepSeek Harness GUI:
-
-1. Open **Plugins → Add plugin**.
-2. Enter `dsh-project-icons`.
-3. Install, then restart Harness.
-
-Or from a terminal:
-
-```bash
-dsh plugin --profile <profile> add dsh-project-icons
-```
-
-To install from a local checkout, point **Add plugin** at this directory instead.
-
-## Usage
-
-1. Hover a project in the sidebar.
-2. Open the **⋯** menu.
-3. Choose **Customize Project**.
-4. Pick an icon, emoji or image; optionally choose a color.
-5. Save. The icon updates immediately.
-
-Reset returns a project to the native folder icon.
+- **1,543 Lucide icons** with search, categories, and synonyms. Duplicate aliases are removed.
+- **40 preset colors**, a system color picker, and hex input.
+- **Emoji and custom images.** PNG, JPEG, and WebP files are cropped to a square
+  and resized locally to 64×64 thumbnails. Circular cropping is optional.
+- **Favorites and recent icons**, plus JSON import and export for your settings.
+- **English and Simplified Chinese.** Follow the Harness language or switch manually.
 
 ## Compatibility
 
 | Environment | Status |
 | --- | --- |
-| DSH `0.2.2-rc.5`, Windows Desktop | ✅ Tested |
-| DSH Web | Not yet verified |
-| macOS / Linux | Not yet verified |
+| DeepSeek Harness `0.2.2-rc.5` on Windows Desktop | Tested |
+| DeepSeek Harness Web | Unverified |
+| macOS or Linux | Unverified |
 
-If the sidebar layout changes in a future DSH release, the plugin stops
-decorating rows it no longer recognizes instead of interfering with the sidebar.
+## Install from a terminal or local checkout
 
-## Performance
+If you use the Harness CLI, replace `PROFILE_NAME` with the profile you use.
 
-Measured in Chromium with layout forced, so the numbers include the cost of
-painting, not just the JavaScript that queues it:
-
-| Action | Time |
-| --- | --- |
-| Open the dialog (warm) | ~6 ms |
-| Open the dialog (first time in a session) | ~50 ms |
-| Search keystroke | ~1–2 ms |
-| Switch icon/emoji/image tabs | ~0.2–2 ms |
-| 273 KB bundle; 72 icons per page, 48 emoji per page | |
-
-`scripts/profile.mjs` reproduces these numbers against a dev server:
-
-```bash
-node tests/browser/server.mjs &
-node scripts/profile.mjs
+```sh
+dsh plugin --profile PROFILE_NAME add dsh-project-icons
 ```
+
+For a local checkout, select the repository directory in **Plugins → Add plugin**.
 
 ## Privacy
 
-All preferences live in your browser's `localStorage`. Images are resized
-locally and never uploaded. See [PRIVACY.md](PRIVACY.md).
+The plugin runs offline and stores appearance preferences in your browser’s
+`localStorage`. It resizes images on your device, sends no telemetry, and does
+not access conversations. See the [privacy notes](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md).
 
-## Development
+## Performance
 
-Requires Node.js 22+.
+The built client is about **273 KiB**. The picker renders **72 icons** or
+**48 emoji** per page. These are approximate measurements from the local
+Chromium fixture with style and layout forced.
 
-```bash
-npm install
-npm test              # unit tests (Vitest + jsdom)
-npm run build         # bundle client.js with esbuild
-npx playwright install chromium
-npm run test:browser  # browser tests (Playwright)
-```
+| Action | Time |
+| --- | --- |
+| Open the dialog for the first time | ~50 ms |
+| Open the dialog again | ~6 ms |
+| Search keystroke | ~1–2 ms |
+| Switch tabs | ~0.2–2 ms |
 
-The icon catalog is generated from Lucide:
+To reproduce the measurements, start `node tests/browser/server.mjs` in one
+terminal, then run `node scripts/profile.mjs` in a second terminal.
 
-```bash
-node scripts/build-icons.mjs
-```
+## Help and contributing
 
-`client.js` is a build artifact; edit files under `src/` and rebuild.
+- [Report a bug or request a feature](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose).
+- [Ask a question in Discussions](https://github.com/afnath-ahamed/dsh-project-icons/discussions).
+- [Read the contributor guide](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md) for setup, build, and tests.
+- [Report security issues privately](https://github.com/afnath-ahamed/dsh-project-icons/security/policy).
 
 ## License
 
-[MIT](LICENSE). Icon artwork comes from [Lucide](https://lucide.dev), including
-Feather-derived icons. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE). Artwork comes from [Lucide](https://lucide.dev),
+including Feather-derived icons. See the
+[third-party notices](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/THIRD_PARTY_NOTICES.md).
 
-DSH Project Icons is an independent community plugin, not an official DeepSeek product.
+DSH Project Icons is an independent community plugin.
