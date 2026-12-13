@@ -28,7 +28,7 @@
   <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons banner showing workspace customization features and the installation path">
 </p>
 
-**Public beta** · Tested with DeepSeek Harness `0.2.2-rc.5` on Windows Desktop.
+**Public beta** · Tested with DeepSeek Harness `0.3.0-rc.1` on Windows Desktop.
 
 ## Quick start
 
@@ -60,7 +60,8 @@ Recorded with the plugin’s browser test fixture.
 
 | Environment | Status |
 | --- | --- |
-| DeepSeek Harness `0.2.2-rc.5` on Windows Desktop | Tested |
+| DeepSeek Harness `0.3.0-rc.1` on Windows Desktop | Tested |
+| DeepSeek Harness `0.2.2-rc.5` on Windows Desktop | Tested up to plugin 0.2.7 |
 | DeepSeek Harness Web | Unverified |
 | macOS or Linux | Unverified |
 

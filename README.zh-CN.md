@@ -28,7 +28,7 @@
   <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons 横幅，展示工作区图标自定义功能和安装路径">
 </p>
 
-**公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` 上验证。
+**公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.3.0-rc.1` 上验证。
 
 ## 快速开始
 
@@ -59,7 +59,8 @@
 
 | 环境 | 状态 |
 | --- | --- |
-| Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` | 已验证 |
+| Windows 桌面版 DeepSeek Harness `0.3.0-rc.1` | 已验证 |
+| Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` | 已验证（插件 0.2.7 及更早） |
 | DeepSeek Harness 网页版 | 尚未验证 |
 | macOS 或 Linux | 尚未验证 |
 

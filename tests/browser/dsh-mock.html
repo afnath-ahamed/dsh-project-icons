@@ -11,7 +11,10 @@
     // loader, the contextMenus registry, the slots API and ctx.effect.
     window.__ModuleLoader__ = { load: module => { window.__pluginModule = module } }
   </script>
-  <script src="/node_modules/react/umd/react.production.min.js"></script>
+  <!-- React 19 ships no UMD build, so scripts/build-test-react.mjs bundles it into
+       an IIFE exposing window.React, standing in for the shared module table the
+       real client provides. Rebuilt by the pretest:browser step. -->
+  <script src="/tests/browser/vendor/react.js"></script>
   <script src="/client.js"></script>
   <script>
     // DSH hands the module factory a `require`; without it the plugin skips the
