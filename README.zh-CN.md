@@ -119,7 +119,7 @@ node scripts/build-icons.mjs
 
 ## 许可证
 
-[MIT](LICENSE)。图标来自 [Lucide](https://lucide.dev)，遵循 ISC 许可证，
-见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+[MIT](LICENSE)。图标来自 [Lucide](https://lucide.dev)，其中部分源自 Feather。
+许可详情见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 DSH Project Icons 是独立的社区插件，并非 DeepSeek 官方产品。

@@ -123,7 +123,7 @@ node scripts/build-icons.mjs
 
 ## License
 
-[MIT](LICENSE). Icon artwork from [Lucide](https://lucide.dev) under the ISC
-license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Icon artwork comes from [Lucide](https://lucide.dev), including
+Feather-derived icons. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 DSH Project Icons is an independent community plugin, not an official DeepSeek product.

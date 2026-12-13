@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- Include the full Feather MIT notice for bundled icons.
+
 ## 0.2.6
 
 - **Fixed: the original folder glyph stayed visible beside a custom icon.** 0.2.4 and 0.2.5 marked the native glyph with `data-dsh-project-hidden` but shipped no CSS rule to act on it, so the folder and your icon were drawn on top of each other. The rule that consumes the attribute now ships with the plugin.
