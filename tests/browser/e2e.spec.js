@@ -24,6 +24,17 @@ async function boot(page, { styles = null } = {}) {
 }
 
 test.describe('end to end', () => {
+  // The fixture stands in for the shared module table, which a real client fills
+  // with React 19: DSH dropped React 18 in 0.2.3-alpha.2. Pinning the version here
+  // keeps the suite from quietly passing against a runtime the app no longer uses,
+  // which is exactly what it did while the fixture still loaded React's UMD build.
+  test('the fixture provides the React 19 the real client does', async ({ page }) => {
+    await boot(page)
+    const version = await page.evaluate(() => window.React?.version ?? null)
+    expect(version, 'the fixture exposed no React at all').not.toBeNull()
+    expect(version).toMatch(/^19\./)
+  })
+
   test('registers one workspace menu entry, labelled and icon-keyed', async ({ page }) => {
     await boot(page)
     const info = await page.evaluate(() => ({

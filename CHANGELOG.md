@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.8
+
+- **Restored DSH 0.3.0 support.** `engines.dsh` was `^0.2.2-rc.5`, which SemVer does not let match `0.3.0`, so DSH refused to load the plugin at all: it reported `incompatible-version` and no code in it ever ran. The range is now `>=0.2.2-rc.5 <0.4.0-0`, which accepts the whole 0.2.x line as well as 0.3.x.
+- Checked every surface the plugin uses against the installed 0.3.0-rc.1 sources and found them all unchanged: the client module loader, `ctx.contextMenus.register` (including the payload `resolve` receives), the keyed `contextMenu.icon` slot and its `key` semantics, `ctx.effect`, and the sidebar row DOM, where the folder glyph is still the first direct child `span`.
+- No functional code changed, so the rebuilt `client.js` is byte-identical to 0.2.7. This release is a compatibility declaration.
+- Client plugins now run on React 19, since DSH dropped React 18 in 0.2.3-alpha.2. The plugin only ever calls `React.createElement` and takes React from the shared module table rather than bundling it, so it needed no change — but the browser test fixture loaded React's UMD build, which React 19 no longer ships, so the suite now bundles React to an IIFE instead of testing against a runtime the app no longer uses.
+- `engines.node` now matches the runtime DSH itself requires, `^24.22.3 || >=26.13.1`, and CI runs Node 24.
+
 ## 0.2.7
 
 - Include the full Feather MIT notice for bundled icons.

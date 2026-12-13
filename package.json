@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-icons",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Project icons, colors and images for every DeepSeek Harness workspace, without replacing the native sidebar.",
   "license": "MIT",
   "repository": {
@@ -13,8 +13,8 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22",
-    "dsh": "^0.2.2-rc.5"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
   },
   "main": "index.js",
   "exports": {
@@ -62,6 +62,7 @@
     "build": "esbuild src/client.js --bundle --format=iife --platform=browser --target=chrome120 --loader:.css=text --outfile=client.js --minify",
     "test": "vitest run",
     "test:browser": "playwright test",
+    "pretest:browser": "node scripts/build-test-react.mjs",
     "verify": "npm run test && npm run build && npm run test:browser && npm pack --dry-run"
   },
   "devDependencies": {
@@ -69,7 +70,7 @@
     "esbuild": "^0.24.0",
     "jsdom": "^25.0.0",
     "lucide": "^0.468.0",
-    "react": "^18.2.0",
+    "react": "^19.3.1",
     "vitest": "^2.1.0"
   }
 }
