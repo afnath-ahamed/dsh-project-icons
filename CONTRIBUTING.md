@@ -2,76 +2,103 @@
 
 Thanks for helping improve DSH Project Icons.
 
-1. Fork the repository and create a branch: `feat/short-description` or `fix/short-description`.
-2. Run `npm install`.
-3. Make your change under `src/` (not in the generated `client.js`).
-4. Run `npm test`, `npm run build` and `npm run test:browser`.
-5. Open a pull request describing the change and the tests you ran.
+## Getting started
+
+1. Fork and clone the repository. Create a branch such as
+   `feat/short-description`, `fix/short-description`, or `docs/short-description`.
+2. Use Node.js 22 or later. Run `npm ci` to install from the lockfile.
+3. For plugin changes, edit `src/` and rebuild the generated `client.js`.
+   Make documentation and test changes in their corresponding files.
+4. For a fresh setup, install both Playwright browsers.
+
+   ```sh
+   npx playwright install chromium firefox
+   ```
+
+5. Build and run the checks below from the repository root. Build before the
+   browser suites so the end-to-end tests exercise the current bundle.
+
+   ```sh
+   npm run build
+   npm test
+   npm run test:browser
+   npx playwright test --browser=firefox
+   ```
+
+6. Review the diff for generated files, then commit. Open a pull request
+   describing the change and the checks you ran.
+
+Report suspected vulnerabilities privately using the instructions in
+[SECURITY.md](SECURITY.md).
 
 ## Guidelines
 
-- Keep the plugin lightweight: no polling, no network requests, no new runtime dependencies.
-- Preserve the native sidebar; decorate only the workspace icon slot.
-- Handle failure gracefully: a bad preference must never break Harness.
-- Add unit tests for logic and browser tests for UI behavior.
+- Keep the plugin lightweight. Avoid polling, network requests, and new runtime dependencies.
+- Preserve the native sidebar and decorate only the workspace icon slot.
+- Handle invalid preferences and storage failures gracefully.
+- Add unit coverage for changed logic and browser coverage for changed UI behavior.
 - Keep user-facing text in English and Simplified Chinese.
-- Run `node scripts/build-icons.mjs` only if you intentionally change the icon catalog.
+- Run `node scripts/build-icons.mjs` only for intentional icon catalog changes.
 
 ## Repository hygiene
 
-`node scripts/analysis/dead-files.mjs` lists tracked files that nothing consumes —
-not the bundle graph, tests, `package.json`, CI or docs. Run it before adding a
-script or asset: an unreferenced file is either dead, or it needs documenting
-here so the next person knows why it exists.
+Run `node scripts/analysis/dead-files.mjs` when adding scripts or assets. The
+check reads the Git index, so stage new files before running it. Document
+any asset used outside the repository, such as the GitHub social preview.
 
-`node scripts/analysis/inventory.mjs` prints what ships inside the plugin: icon
-count, emoji count and groups, preset colours and languages. Run it after
-changing the catalog so the numbers in the README and the landing page stay true.
+Run `node scripts/analysis/inventory.mjs` after changes to icons, emoji, preset
+colors, or languages. Update counts in both READMEs and the landing page when
+the figures change.
 
 ## Brand assets
 
-- `icon.svg` — package icon, referenced by `package.json` and the README.
-- `docs/picker.png` — the customization dialog screenshot shown in the README
-  and on the landing page. Regenerate it with `npm run test:browser`; the last
-  browser test captures it, pinned to Chromium so the file does not change
-  depending on which browser happened to run.
-- `docs/banner.svg` — source for the wide banner. Rendered to `docs/banner.png`
-  by `node scripts/banner-to-png.mjs`; the PNG is uploaded by hand under
-  **Settings → Social preview** so shared links show the banner. Both files are
-  kept for that purpose and are not displayed in the README.
-- `docs/logo.png` — 2× raster of `icon.svg`, displayed at 96 px in both READMEs
-  so the header stays sharp on high-density screens.
-- `docs/demo.gif` — the README demo, re-encoded from a screen recording of the
-  browser fixture. It is by far the largest tracked asset, so it is downscaled to
-  600 px and 64 colours; regenerate it with:
+- `icon.svg` is the package icon exported by `package.json`.
+- `docs/logo.png` is the 2× raster of that icon displayed at 96 px in both READMEs.
+- `docs/picker.png` is the Chromium screenshot used on the landing page and
+  linked from both READMEs. The full Chromium suite can regenerate it.
+  To refresh just this screenshot, run the following command.
 
   ```sh
-  ffmpeg -i recording.gif -vf "fps=8,scale=600:-1:flags=lanczos,palettegen=max_colors=64:stats_mode=diff" palette.png
-  ffmpeg -i recording.gif -i palette.png \
-    -lavfi "fps=8,scale=600:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=5" docs/demo.gif
+  npm run test:browser -- --grep "captures the documentation screenshot"
   ```
 
-  `stats_mode=diff` is what keeps it small: it weights the palette by what moves,
-  which suits a UI demo whose background is nearly static. Without it the same
-  settings cost ~860 KB instead of ~737 KB.
+- `docs/banner.svg` is the source for `docs/banner.png`. Regenerate it with
+  `node scripts/banner-to-png.mjs`, then upload the PNG under
+  **Settings → Social preview** on GitHub.
+- `docs/demo.gif` shows the plugin in the browser fixture. To encode a new
+  recording, replace `recording.gif` with your input path and run this command.
+
+  ```sh
+  ffmpeg -i "recording.gif" -filter_complex "[0:v]fps=8,scale=600:-1:flags=lanczos,split[frames][palette_input];[palette_input]palettegen=max_colors=64:stats_mode=diff[palette];[frames][palette]paletteuse=dither=bayer:bayer_scale=5" -loop 0 docs/demo.gif
+  ```
+
+  The recipe uses 8 fps, 600 px width, and a palette of up to 64 colors.
+  `stats_mode=diff` focuses the palette on areas that change between frames.
 
 ## Measurement scripts
 
-These exist to back the numbers quoted in the README and CHANGELOG, and are not
-part of the published package:
+These scripts back the figures in the README and CHANGELOG. Start the local
+fixture server with `node tests/browser/server.mjs`, then run either script
+in a second terminal.
 
-- `scripts/profile.mjs` — timing for opening the dialog, switching tabs and
-  searching, with layout forced so the numbers include painting.
-- `scripts/observer-cost.mjs` — cost of one sidebar mutation-observer pass on a
-  large document.
-
-Start a static server first: `node tests/browser/server.mjs`, then run the script.
+- `node scripts/profile.mjs` measures dialog opening, tab switching, and search.
+- `node scripts/observer-cost.mjs` measures a sidebar observer pass.
 
 ## Commit messages
 
-Use conventional prefixes: `feat:`, `fix:`, `perf:`, `docs:`, `test:`, `chore:`.
+Use conventional prefixes such as `feat:`, `fix:`, `perf:`, `docs:`, `test:`,
+or `chore:`.
+
+## Default branch protection
+
+GitHub requires a pull request for changes to `main` and blocks force pushes.
+Make changes on a separate branch. To undo a change already on `main`, open
+a pull request with a revert commit.
 
 ## Translations
 
 Additional languages are welcome. Update the message dictionaries in
-`src/picker.js` and keep English as the fallback.
+`src/picker.js` and keep English as the fallback. When adding a language,
+also update language detection in `src/client.js`, picker options in
+`src/picker.js`, preference normalization in `src/storage.js`, and language
+reporting in `scripts/analysis/inventory.mjs`.
