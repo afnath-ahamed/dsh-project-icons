@@ -216,6 +216,7 @@ test('imports settings', async ({ page }) => {
     name: 'backup.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ styles: { abc: { kind: 'icon', value: 'rocket', color: null } } })),
   })
+  await page.waitForFunction(() => window.restored !== null)
   const restored = await page.evaluate(() => window.restored)
   expect(JSON.parse(restored).styles.abc.value).toBe('rocket')
 })
