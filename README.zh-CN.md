@@ -1,31 +1,12 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="96" height="96" alt="DSH Project Icons 图标">
-</p>
+<img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="64" height="64" alt="DSH Project Icons 图标">
 
-<h1 align="center">DSH Project Icons</h1>
+# DSH Project Icons
 
-<p align="center">为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。</p>
+为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。
 
-<p align="center">
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md">English</a> · <strong>简体中文</strong>
-</p>
+[English](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md) · **简体中文**
 
-<p align="center">
-  <a href="#快速开始">安装</a> ·
-  <a href="#演示">演示</a> ·
-  <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
-  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">网站</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">更新日志</a>
-</p>
-
-> **公开测试版。** 已在 Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` 上验证。
-
-## 演示
-
-![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
-
-演示使用插件的浏览器测试环境录制。
-[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
+**公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` 上验证。
 
 ## 快速开始
 
@@ -35,6 +16,13 @@
 4. 选择图标、颜色、表情符号或图片，然后点击 **保存**。
 
 要恢复默认文件夹图标，请打开 **自定义项目**，点击 **重置**，再点击 **保存**。
+
+## 演示
+
+![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+
+演示使用插件的浏览器测试环境录制。
+[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
 
 ## 功能
 
@@ -84,6 +72,8 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 再在另一个终端运行 `node scripts/profile.mjs`。
 
 ## 帮助与贡献
+
+[npm](https://www.npmjs.com/package/dsh-project-icons) · [网站](https://afnath-ahamed.github.io/dsh-project-icons/) · [更新日志](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md)
 
 - [报告问题或建议功能](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose)。
 - [到讨论区提问](https://github.com/afnath-ahamed/dsh-project-icons/discussions)。

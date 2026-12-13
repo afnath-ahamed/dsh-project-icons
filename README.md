@@ -1,31 +1,12 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="96" height="96" alt="DSH Project Icons logo">
-</p>
+<img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="64" height="64" alt="DSH Project Icons logo">
 
-<h1 align="center">DSH Project Icons</h1>
+# DSH Project Icons
 
-<p align="center">Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.</p>
+Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.
 
-<p align="center">
-  <strong>English</strong> · <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md">简体中文</a>
-</p>
+**English** · [简体中文](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md)
 
-<p align="center">
-  <a href="#quick-start">Install</a> ·
-  <a href="#demo">Demo</a> ·
-  <a href="https://www.npmjs.com/package/dsh-project-icons">npm</a> ·
-  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">Changelog</a>
-</p>
-
-> **Public beta.** Tested with DeepSeek Harness `0.2.2-rc.5` on Windows Desktop.
-
-## Demo
-
-![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
-
-Recorded with the plugin’s browser test fixture.
-[View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
+**Public beta** · Tested with DeepSeek Harness `0.2.2-rc.5` on Windows Desktop.
 
 ## Quick start
 
@@ -36,6 +17,13 @@ Recorded with the plugin’s browser test fixture.
 
 To restore the default folder icon, open **Customize Project**, choose **Reset**,
 and click **Save**.
+
+## Demo
+
+![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+
+Recorded with the plugin’s browser test fixture.
+[View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
 
 ## Features
 
@@ -87,6 +75,8 @@ To reproduce the measurements, start `node tests/browser/server.mjs` in one
 terminal, then run `node scripts/profile.mjs` in a second terminal.
 
 ## Help and contributing
+
+[npm](https://www.npmjs.com/package/dsh-project-icons) · [Website](https://afnath-ahamed.github.io/dsh-project-icons/) · [Changelog](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md)
 
 - [Report a bug or request a feature](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose).
 - [Ask a question in Discussions](https://github.com/afnath-ahamed/dsh-project-icons/discussions).
