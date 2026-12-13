@@ -24,6 +24,10 @@
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">贡献指南</a>
 </p>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons 横幅，展示工作区图标自定义功能和安装路径">
+</p>
+
 **公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` 上验证。
 
 ## 快速开始
