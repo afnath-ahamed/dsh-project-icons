@@ -28,7 +28,7 @@
   <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons banner showing workspace customization features and the installation path">
 </p>
 
-**Public beta** · Tested with DeepSeek Harness `0.3.0-rc.1` on Windows Desktop.
+**Public beta** · Tested with DeepSeek Harness `0.3.0-rc.2` on Windows Desktop.
 
 ---
 
@@ -48,10 +48,17 @@
 
 | Environment | Status |
 | --- | --- |
-| DeepSeek Harness `0.3.0-rc.1` on Windows Desktop | Tested |
+| DeepSeek Harness `0.3.0-rc.2` on Windows Desktop | Tested |
+| DeepSeek Harness `0.3.0-rc.2` in a web browser (Chromium) | Tested |
+| DeepSeek Harness `0.3.0-rc.2` on Linux (web app, driven in CI) | Tested |
 | DeepSeek Harness `0.2.2-rc.5` on Windows Desktop | Tested up to plugin 0.2.7 |
-| DeepSeek Harness Web | Unverified |
-| macOS or Linux | Unverified |
+| macOS | Unverified |
+
+The web checks run in CI. The job installs Harness on a Linux runner, adds this
+plugin, starts `dsh web`, and drives the sidebar with Playwright. It confirms the
+menu entry, the picker, a single rendered glyph, reload persistence, and that
+Reset restores the folder. See `.github/workflows/ci.yml` and
+`scripts/ci/real-app-check.mjs`.
 
 ## Key Features
 

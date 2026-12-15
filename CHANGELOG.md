@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.9
+
+- **The compatibility table now states what was actually tested.** Plugin 0.2.8 was confirmed on a real Harness `0.3.0-rc.2` web app on Windows and, separately, on Linux by a new CI job. The table separates desktop, browser, and Linux, and lists macOS as still unverified instead of lumping it with Linux in one "unverified" row.
+- **Added a Linux app check to CI.** The existing suites run the bundle against fixtures, so they prove the code works but not that the shipped package loads in the app. The new `linux-app` job installs Harness on the runner, adds this checkout to an isolated `DSH_HOME`, starts `dsh web`, and drives the sidebar with Playwright: menu entry, plugin slot icon, picker opens, icon and colour save, exactly one glyph, reload persistence, and Reset restoring the folder. Any failed check fails the job and prints the app log. See `.github/workflows/ci.yml` and `scripts/ci/real-app-check.mjs`.
+- **Dev dependencies are current.** `vitest` 2 → 5.1.2 removes the six transitive advisories `npm audit` reported for the test runner; it now reports zero. `esbuild` moved to 0.28.2 because vitest 5 pulls Vite 8, which peer-requires esbuild 0.27 or later.
+- The test suites needed no change for vitest 5, and the rebuilt `client.js` is byte-identical to 0.2.8, so no runtime behaviour changed. `npm audit --omit=dev` was already clean; only development tooling moved.
+
 ## 0.2.8
 
 - **Restored DSH 0.3.0 support.** `engines.dsh` was `^0.2.2-rc.5`, which SemVer does not let match `0.3.0`, so DSH refused to load the plugin at all: it reported `incompatible-version` and no code in it ever ran. The range is now `>=0.2.2-rc.5 <0.4.0-0`, which accepts the whole 0.2.x line as well as 0.3.x.
