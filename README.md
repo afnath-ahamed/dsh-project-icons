@@ -36,10 +36,13 @@
 
 ### Demo
 
-![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif" width="600" alt="The Customize Project dialog changes a workspace folder to a teal rocket">
+</p>
 
-Recorded with the plugin’s browser test fixture.
-[View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
+<p align="center">
+  Recorded with the plugin’s browser test fixture. <a href="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png">View a still of the customization dialog</a>.
+</p>
 
 ### Compatibility
 
