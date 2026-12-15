@@ -1,6 +1,6 @@
 {
   "name": "dsh-project-icons",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Project icons, colors and images for every DeepSeek Harness workspace, without replacing the native sidebar.",
   "license": "MIT",
   "repository": {
@@ -67,10 +67,10 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
-    "esbuild": "^0.24.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^25.0.0",
     "lucide": "^0.468.0",
     "react": "^19.3.1",
-    "vitest": "^2.1.0"
+    "vitest": "^5.1.2"
   }
 }

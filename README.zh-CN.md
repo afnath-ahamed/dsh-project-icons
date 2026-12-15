@@ -28,7 +28,7 @@
   <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons 横幅，展示工作区图标自定义功能和安装路径">
 </p>
 
-**公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.3.0-rc.1` 上验证。
+**公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.3.0-rc.2` 上验证。
 
 ---
 
@@ -48,10 +48,16 @@
 
 | 环境 | 状态 |
 | --- | --- |
-| Windows 桌面版 DeepSeek Harness `0.3.0-rc.1` | 已验证 |
+| Windows 桌面版 DeepSeek Harness `0.3.0-rc.2` | 已验证 |
+| 浏览器版 DeepSeek Harness `0.3.0-rc.2`（Chromium） | 已验证 |
+| Linux 上的 DeepSeek Harness `0.3.0-rc.2`（网页版，CI 自动验证） | 已验证 |
 | Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` | 已验证（插件 0.2.7 及更早） |
-| DeepSeek Harness 网页版 | 尚未验证 |
-| macOS 或 Linux | 尚未验证 |
+| macOS | 尚未验证 |
+
+网页版验证在 CI 中运行：任务在 Linux 运行器上安装 Harness、安装本插件、启动
+`dsh web`，并用 Playwright 操作侧边栏，确认菜单项、图标选择器、只渲染一个图标、
+重新加载后仍然保留，以及重置后恢复文件夹图标。参见 `.github/workflows/ci.yml`
+与 `scripts/ci/real-app-check.mjs`。
 
 ## 主要功能
 
