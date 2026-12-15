@@ -4,33 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DSH Project Icons — workspace icons for DeepSeek Harness</title>
-  <meta name="description" content="An offline DeepSeek Harness plugin that gives every workspace its own icon, color or image without replacing the native sidebar.">
+  <meta name="description" content="An offline DeepSeek Harness plugin that gives every workspace its own icon, color, emoji, or image without replacing the native sidebar.">
+  <link rel="canonical" href="https://afnath-ahamed.github.io/dsh-project-icons/">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://afnath-ahamed.github.io/dsh-project-icons/">
+  <meta property="og:title" content="DSH Project Icons — workspace icons for DeepSeek Harness">
+  <meta property="og:description" content="Give every DeepSeek Harness workspace its own icon, color, emoji, or image while keeping the native sidebar.">
+  <meta property="og:image" content="https://afnath-ahamed.github.io/dsh-project-icons/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DSH Project Icons">
+  <meta name="twitter:description" content="Offline workspace icon, color, emoji, and image customization for DeepSeek Harness.">
+  <meta name="twitter:image" content="https://afnath-ahamed.github.io/dsh-project-icons/banner.png">
   <style>
-    :root { color-scheme: dark; --bg:#0f0e17; --card:#1b1a26; --text:#f3f1ff; --muted:#a9a4c2; --accent:#8b5cf6; --mint:#63e6d4; }
+    :root {
+      color-scheme: dark;
+      --bg: #0f0e17;
+      --card: #1b1a26;
+      --border: #2a2838;
+      --text: #f3f1ff;
+      --muted: #a9a4c2;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --mint: #63e6d4;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 920px; margin: 0 auto; padding: 64px 24px 96px; }
-    .hero { display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
-    .hero svg { width:96px; height:96px; flex:none; }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin:0 0 8px; letter-spacing:-0.02em; }
-    .tag { color:var(--muted); font-size:1.15rem; margin:0; }
-    .actions { display:flex; gap:12px; margin:28px 0 48px; flex-wrap:wrap; }
-    a.button { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--accent); color:white; text-decoration:none; font-weight:600; }
-    a.ghost { background:transparent; border:1px solid #3b3750; }
-    h2 { margin-top:48px; font-size:1.4rem; }
-    .grid { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .card { background:var(--card); border:1px solid #2a2838; border-radius:16px; padding:18px 20px; }
-    .card h3 { margin:0 0 6px; font-size:1rem; color:var(--mint); }
-    .card p { margin:0; color:var(--muted); font-size:.95rem; }
-    img.shot { width:100%; max-width:640px; border-radius:14px; border:1px solid #2a2838; display:block; margin:24px 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 36px 24px 88px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+    .badge strong { color: var(--mint); font-weight: 600; }
+    .lang-switch { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-switch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+    .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #ffffff; font-weight: 600; }
+    .hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .hero svg { width: 88px; height: 88px; flex: none; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 6px; letter-spacing: -0.02em; line-height: 1.15; }
+    .tag { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 600px; }
+    .actions { display: flex; gap: 12px; margin: 24px 0 36px; flex-wrap: wrap; }
+    a.button { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; transition: background .15s ease, border-color .15s ease; }
+    a.button:hover { background: var(--accent-hover); }
+    a.ghost { background: transparent; border: 1px solid #3b3750; color: var(--text); }
+    a.ghost:hover { background: var(--card); border-color: #544e70; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .showcase { margin: 0 auto 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; max-width: 680px; }
+    .showcase-frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #141320; }
+    .showcase-frame img { width: 100%; height: auto; display: block; }
+    .showcase figcaption { color: var(--muted); font-size: .88rem; margin-top: 10px; text-align: center; }
+    h2 { margin: 48px 0 16px; font-size: 1.4rem; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--mint); }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .code-block { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); padding: 12px 14px 12px 18px; border-radius: 12px; margin: 12px 0; }
+    .code-block pre { margin: 0; overflow-x: auto; font-size: .95rem; }
     code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
-    pre { background:var(--card); border:1px solid #2a2838; padding:14px 18px; border-radius:12px; overflow:auto; }
-    footer { color:var(--muted); font-size:.9rem; margin-top:64px; border-top:1px solid #2a2838; padding-top:20px; }
-    a { color:var(--mint); }
+    .copy-btn { flex: none; padding: 6px 12px; border-radius: 8px; border: 1px solid #3b3750; background: transparent; color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+    .copy-btn:hover { background: #262436; border-color: #544e70; }
+    .compat { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+    .compat th, .compat td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .compat tr:last-child td { border-bottom: 0; }
+    .compat th { color: var(--muted); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+    .status-ok { color: var(--mint); font-weight: 600; }
+    .status-muted { color: var(--muted); }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 64px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+    a { color: var(--mint); }
   </style>
 </head>
 <body>
 <main>
+  <div class="topbar">
+    <span class="badge"><strong>v0.2.8</strong> <span data-i18n="badge">· Public beta · MIT</span></span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">简体中文</button>
+    </div>
+  </div>
+
   <div class="hero">
     <svg viewBox="0 0 96 96" role="img" aria-label="DSH Project Icons">
       <defs>
@@ -45,36 +97,158 @@
     </svg>
     <div>
       <h1>DSH Project Icons</h1>
-      <p class="tag">Give every DeepSeek Harness workspace its own icon, color or image.</p>
+      <p class="tag" data-i18n="tagline">Give every DeepSeek Harness workspace its own icon, color, emoji, or image while keeping the native sidebar.</p>
     </div>
   </div>
 
   <div class="actions">
-    <a class="button" href="#install">Install</a>
-    <a class="button ghost" href="https://github.com/afnath-ahamed/dsh-project-icons#readme">Documentation</a>
-    <a class="button ghost" href="https://www.npmjs.com/package/dsh-project-icons">View on npm</a>
+    <a class="button" href="#install" data-i18n="ctaInstall">Install</a>
+    <a class="button ghost" href="https://github.com/afnath-ahamed/dsh-project-icons#readme" data-i18n="ctaDocs">Documentation</a>
+    <a class="button ghost" href="https://www.npmjs.com/package/dsh-project-icons" data-i18n="ctaNpm">View on npm</a>
   </div>
 
-  <img class="shot" src="picker.png" alt="The DSH Project Icons customization dialog">
+  <figure class="showcase">
+    <div class="showcase-frame">
+      <img src="demo.gif" width="600" height="503" alt="The Customize Project dialog changes a workspace folder to a teal rocket">
+    </div>
+    <figcaption>
+      <span data-i18n="demoCaption">Recorded with the browser test fixture.</span>
+      <a href="picker.png" data-i18n="demoStill">View a still of the customization dialog</a>
+    </figcaption>
+  </figure>
 
-  <h2>Why</h2>
+  <h2 data-i18n="whyHeading">Why</h2>
   <div class="grid">
-    <div class="card"><h3>1,543 icons</h3><p>The complete Lucide set, searchable, with categories and synonyms.</p></div>
-    <div class="card"><h3>Colors, emoji, images</h3><p>Preset swatches, hex colors, emoji, or your own PNG, JPEG or WebP.</p></div>
-    <div class="card"><h3>Native sidebar</h3><p>Only the folder glyph changes; menus, clicks and titles stay untouched.</p></div>
-    <div class="card"><h3>Private by design</h3><p>Offline, no telemetry, no conversation access. Preferences stay in localStorage.</p></div>
-    <div class="card"><h3>Bilingual</h3><p>English and Simplified Chinese, following the Harness language.</p></div>
-    <div class="card"><h3>Open source</h3><p>MIT licensed, with unit and browser tests.</p></div>
+    <div class="card"><h3 data-i18n="f1Title">1,543 icons</h3><p data-i18n="f1Body">The complete Lucide set, searchable, with categories and synonyms.</p></div>
+    <div class="card"><h3 data-i18n="f2Title">Colors, emoji, images</h3><p data-i18n="f2Body">40 preset swatches, hex colors, emoji, or your own PNG, JPEG, or WebP.</p></div>
+    <div class="card"><h3 data-i18n="f3Title">Native sidebar</h3><p data-i18n="f3Body">Only the folder glyph changes; menus, clicks, and titles stay untouched.</p></div>
+    <div class="card"><h3 data-i18n="f4Title">Private by design</h3><p data-i18n="f4Body">Offline, no telemetry, no conversation access. Preferences stay in localStorage.</p></div>
+    <div class="card"><h3 data-i18n="f5Title">Bilingual</h3><p data-i18n="f5Body">English and Simplified Chinese, following the Harness language or switched manually.</p></div>
+    <div class="card"><h3 data-i18n="f6Title">Open source</h3><p data-i18n="f6Body">MIT licensed, ~273 KiB bundle, backed by unit and browser tests.</p></div>
   </div>
 
-  <h2 id="install">Install</h2>
-  <p>In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:</p>
-  <pre>dsh-project-icons</pre>
-  <p>Then restart Harness and customize a project from its <strong>⋯</strong> menu.</p>
+  <h2 id="install" data-i18n="installHeading">Install</h2>
+  <p data-i18n="installStep1">In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:</p>
+  <div class="code-block">
+    <pre><code>dsh-project-icons</code></pre>
+    <button type="button" class="copy-btn" data-copy="dsh-project-icons" data-i18n="copy">Copy</button>
+  </div>
+  <p data-i18n="installStep2">Restart Harness, open a workspace’s <strong>⋯</strong> menu, choose <strong>Customize Project</strong>, and click <strong>Save</strong>.</p>
+  <p data-i18n="installCliLabel">Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):</p>
+  <div class="code-block">
+    <pre><code>dsh plugin --profile PROFILE_NAME add dsh-project-icons</code></pre>
+    <button type="button" class="copy-btn" data-copy="dsh plugin --profile PROFILE_NAME add dsh-project-icons" data-i18n="copy">Copy</button>
+  </div>
+
+  <h2 data-i18n="compatHeading">Compatibility</h2>
+  <table class="compat">
+    <thead>
+      <tr>
+        <th data-i18n="compatEnv">Environment</th>
+        <th data-i18n="compatStatus">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-i18n="compatRow1">DeepSeek Harness <code>0.3.0-rc.1</code> on Windows Desktop</td>
+        <td class="status-ok" data-i18n="statusTested">Tested</td>
+      </tr>
+      <tr>
+        <td data-i18n="compatRow2">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
+        <td class="status-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.7</td>
+      </tr>
+      <tr>
+        <td data-i18n="compatRow3">DeepSeek Harness Web, macOS, or Linux</td>
+        <td class="status-muted" data-i18n="statusUnverified">Unverified</td>
+      </tr>
+    </tbody>
+  </table>
 
   <footer>
-    <p>DSH Project Icons is an independent community plugin, not an official DeepSeek product. Public beta, tested on DSH 0.3.0-rc.1 (Windows Desktop).</p>
+    <p data-i18n="footerNote">DSH Project Icons is an independent community plugin, not an official DeepSeek product.</p>
+    <div class="footer-links">
+      <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md" data-i18n="linkChangelog">Changelog</a>
+      <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md" data-i18n="linkPrivacy">Privacy</a>
+      <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE" data-i18n="linkLicense">MIT License</a>
+      <a href="https://github.com/afnath-ahamed/dsh-project-icons/issues" data-i18n="linkIssues">Issues</a>
+    </div>
   </footer>
 </main>
+<script>
+  const COPY = {
+    en: {
+      badge: "· Public beta · MIT",
+      tagline: "Give every DeepSeek Harness workspace its own icon, color, emoji, or image while keeping the native sidebar.",
+      ctaInstall: "Install", ctaDocs: "Documentation", ctaNpm: "View on npm",
+      demoCaption: "Recorded with the browser test fixture.", demoStill: "View a still of the customization dialog",
+      whyHeading: "Why",
+      f1Title: "1,543 icons", f1Body: "The complete Lucide set, searchable, with categories and synonyms.",
+      f2Title: "Colors, emoji, images", f2Body: "40 preset swatches, hex colors, emoji, or your own PNG, JPEG, or WebP.",
+      f3Title: "Native sidebar", f3Body: "Only the folder glyph changes; menus, clicks, and titles stay untouched.",
+      f4Title: "Private by design", f4Body: "Offline, no telemetry, no conversation access. Preferences stay in localStorage.",
+      f5Title: "Bilingual", f5Body: "English and Simplified Chinese, following the Harness language or switched manually.",
+      f6Title: "Open source", f6Body: "MIT licensed, ~273 KiB bundle, backed by unit and browser tests.",
+      installHeading: "Install",
+      installStep1: "In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:",
+      installStep2: "Restart Harness, open a workspace’s <strong>⋯</strong> menu, choose <strong>Customize Project</strong>, and click <strong>Save</strong>.",
+      installCliLabel: "Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):",
+      compatHeading: "Compatibility", compatEnv: "Environment", compatStatus: "Status",
+      compatRow1: "DeepSeek Harness <code>0.3.0-rc.1</code> on Windows Desktop", statusTested: "Tested",
+      compatRow2: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
+      compatRow3: "DeepSeek Harness Web, macOS, or Linux", statusUnverified: "Unverified",
+      footerNote: "DSH Project Icons is an independent community plugin, not an official DeepSeek product.",
+      linkChangelog: "Changelog", linkPrivacy: "Privacy", linkLicense: "MIT License", linkIssues: "Issues",
+      copy: "Copy", copied: "Copied"
+    },
+    zh: {
+      badge: "· 公开测试版 · MIT",
+      tagline: "为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。",
+      ctaInstall: "安装", ctaDocs: "文档", ctaNpm: "在 npm 上查看",
+      demoCaption: "使用浏览器测试环境录制。", demoStill: "查看自定义对话框的静态截图",
+      whyHeading: "为什么选择它",
+      f1Title: "1,543 个图标", f1Body: "完整 Lucide 图标集，支持搜索、分类和同义词。",
+      f2Title: "颜色、表情符号与图片", f2Body: "40 个预设色块、十六进制颜色、表情符号，或自定义 PNG / JPEG / WebP。",
+      f3Title: "保留原有侧栏", f3Body: "仅替换文件夹图标；原有菜单、点击交互与标题完全不变。",
+      f4Title: "注重隐私", f4Body: "完全离线、无遥测、不访问对话内容，设置仅保存在 localStorage。",
+      f5Title: "中英双语", f5Body: "支持简体中文与英文，可跟随 Harness 语言或手动切换。",
+      f6Title: "开源可靠", f6Body: "MIT 许可，约 273 KiB 构建产物，具备单元测试与浏览器测试。",
+      installHeading: "安装",
+      installStep1: "在 DeepSeek Harness 中打开 <strong>插件 → 添加插件</strong>，输入：",
+      installStep2: "重启 Harness，打开工作区的 <strong>⋯</strong> 菜单，选择 <strong>自定义项目</strong>，然后点击 <strong>保存</strong>。",
+      installCliLabel: "或通过 Harness 命令行安装（将 <code>PROFILE_NAME</code> 替换为你的配置名）：",
+      compatHeading: "兼容性", compatEnv: "环境", compatStatus: "状态",
+      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.1</code>", statusTested: "已验证",
+      compatRow2: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
+      compatRow3: "DeepSeek Harness 网页版、macOS 或 Linux", statusUnverified: "尚未验证",
+      footerNote: "DSH Project Icons 是由社区独立维护的插件，并非 DeepSeek 官方产品。",
+      linkChangelog: "更新日志", linkPrivacy: "隐私说明", linkLicense: "MIT 许可证", linkIssues: "问题反馈",
+      copy: "复制", copied: "已复制"
+    }
+  };
+  let lang = "en";
+  function setLang(next) {
+    lang = COPY[next] ? next : "en";
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const val = COPY[lang][el.dataset.i18n];
+      if (val !== undefined) el.innerHTML = val;
+    });
+    document.querySelectorAll(".lang-switch button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
+  }
+  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    btn.addEventListener("click", () => setLang(btn.dataset.lang));
+  });
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = COPY[lang].copied;
+        setTimeout(() => { btn.textContent = COPY[lang].copy; }, 1500);
+      } catch (_) {}
+    });
+  });
+</script>
 </body>
 </html>
