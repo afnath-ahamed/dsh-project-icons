@@ -30,32 +30,21 @@
 
 **公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.3.0-rc.1` 上验证。
 
-## 快速开始
+---
 
-1. 在 DeepSeek Harness 中打开 **插件 → 添加插件**。
-2. 输入 `dsh-project-icons`，安装后重启 Harness。
-3. 打开工作区的 **⋯** 菜单，选择 **自定义项目**。
-4. 选择图标、颜色、表情符号或图片，然后点击 **保存**。
+## 概览
 
-要恢复默认文件夹图标，请打开 **自定义项目**，点击 **重置**，再点击 **保存**。
+### 演示
 
-## 演示
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif" width="600" alt="在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭">
+</p>
 
-![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
+<p align="center">
+  演示使用插件的浏览器测试环境录制。<a href="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png">查看自定义对话框的静态截图</a>。
+</p>
 
-演示使用插件的浏览器测试环境录制。
-[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
-
-## 功能
-
-- **1,543 个 Lucide 图标**，支持搜索、分类和同义词，已去除重复别名。
-- **40 个预设色块**，另支持系统取色器和十六进制颜色值。
-- **表情符号与自定义图片。** PNG、JPEG 和 WebP 图片在本机裁剪为正方形，
-  并缩放为 64×64 缩略图，可选圆形裁剪。
-- **收藏和最近使用的图标**，并支持以 JSON 格式导入和导出设置。
-- **简体中文与英文。** 可以跟随 Harness 的语言设置，也可以手动切换。
-
-## 兼容性
+### 兼容性
 
 | 环境 | 状态 |
 | --- | --- |
@@ -64,7 +53,26 @@
 | DeepSeek Harness 网页版 | 尚未验证 |
 | macOS 或 Linux | 尚未验证 |
 
-## 从终端或本地目录安装
+## 主要功能
+
+- **1,543 个 Lucide 图标**，支持搜索、分类和同义词，已去除重复别名。
+- **40 个预设色块**，另支持系统取色器和十六进制颜色值。
+- **表情符号与自定义图片。** PNG、JPEG 和 WebP 图片在本机裁剪为正方形，并缩放为 64×64 缩略图，可选圆形裁剪。
+- **收藏和最近使用的图标**，并支持以 JSON 格式导入和导出设置。
+- **简体中文与英文。** 可以跟随 Harness 的语言设置，也可以手动切换。
+
+## 开始使用
+
+### 快速开始
+
+1. 在 DeepSeek Harness 中打开 **插件 → 添加插件**。
+2. 输入 `dsh-project-icons`，安装后重启 Harness。
+3. 打开工作区的 **⋯** 菜单，选择 **自定义项目**。
+4. 选择图标、颜色、表情符号或图片，然后点击 **保存**。
+
+要恢复默认文件夹图标，请打开 **自定义项目**，点击 **重置**，再点击 **保存**。
+
+### 从终端或本地目录安装
 
 如果使用 Harness 命令行，请将 `PROFILE_NAME` 替换为你使用的配置名称。
 
@@ -74,15 +82,13 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 
 如果要从本地安装，请在 **插件 → 添加插件** 中选择本仓库目录。
 
-## 隐私
+## 架构与性能
 
-插件离线运行，将外观设置保存在浏览器的 `localStorage` 中。图片在本机缩放，
-插件不发送遥测数据，也不访问对话内容。详见[隐私说明](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md)。
+- **客户端产物：** 使用 `esbuild` 打包的压缩浏览器 IIFE（`client.js`，零运行时依赖；`index.js` 为刻意保留的宿主端空实现）。
+- **DSH 集成：** 注册 `workspace` 右键菜单项并通过宿主 React 实例注入 `contextMenu.icon` 插槽，保持原有侧栏行结构不变。
+- **测试覆盖：** 22 项单元测试（**Vitest + jsdom**）与 39 项浏览器测试（**Playwright**，覆盖 Chromium 与 Firefox）。
 
-## 性能
-
-客户端构建产物约为 **273 KiB**。选择器每页显示 **72 个图标**或 **48 个表情符号**。
-以下为本地 Chromium 测试环境中强制重新计算样式与布局后得出的近似耗时。
+客户端构建产物约为 **273 KiB**。选择器每页显示 **72 个图标**或 **48 个表情符号**。以下为本地 Chromium 测试环境中强制重新计算样式与布局后得出的近似耗时。
 
 | 操作 | 耗时 |
 | --- | --- |
@@ -91,10 +97,37 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 | 搜索输入 | 约 1–2 ms |
 | 切换标签页 | 约 0.2–2 ms |
 
-要复现测量结果，请在一个终端运行 `node tests/browser/server.mjs`，
-再在另一个终端运行 `node scripts/profile.mjs`。
+要复现测量结果，请在一个终端运行 `node tests/browser/server.mjs`，再在另一个终端运行 `node scripts/profile.mjs`。
 
-## 帮助与贡献
+## 项目目录结构
+
+```text
+dsh-project-icons/
+├── src/
+│   ├── client.js          # 客户端入口与 contextMenu.icon 插槽注册
+│   ├── integration.js     # 工作区菜单项、行装饰与 MutationObserver
+│   ├── picker.js          # 自定义项目对话框（图标、表情、图片、收藏、多语言）
+│   ├── picker.css         # 对话框样式与隐藏原生文件夹图标的 CSS 规则
+│   ├── icons.js           # 紧凑图标目录解码器与记忆化渲染器
+│   ├── icon-catalog.js    # 生成的 1,543 个 Lucide 图标目录
+│   ├── render.js          # 将图标 / 表情 / 图片 / 默认样式渲染为 DOM 节点
+│   └── storage.js         # localStorage 状态、默认值与 JSON 导入导出
+├── tests/
+│   ├── unit/              # Vitest + jsdom 单元测试
+│   └── browser/           # Playwright 端到端、选择器与构建产物测试（Chromium + Firefox）
+├── scripts/               # 图标构建、React 测试环境、性能分析与死文件检查
+├── docs/                  # GitHub Pages 网站、图标、横幅、演示 GIF 与截图
+├── index.js               # 宿主端插件入口（空实现）
+├── client.js              # 生成的 esbuild 浏览器构建产物
+├── cordis.patch.yml       # `dsh plugin add` 自动配置补丁
+└── package.json           # 包元数据、engines.dsh 兼容范围与脚本
+```
+
+## 隐私与安全
+
+插件离线运行，将外观设置保存在浏览器的 `localStorage` 中。图片在本机缩放，插件不发送遥测数据，也不访问对话内容。详见[隐私说明](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md)。
+
+### 帮助与贡献
 
 - [报告问题或建议功能](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose)。
 - [到讨论区提问](https://github.com/afnath-ahamed/dsh-project-icons/discussions)。
@@ -103,7 +136,6 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 
 ## 许可证
 
-[MIT](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE)。图标来自 [Lucide](https://lucide.dev)，其中部分源自 Feather。
-详见[第三方许可声明](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/THIRD_PARTY_NOTICES.md)。
+[MIT](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE)。图标来自 [Lucide](https://lucide.dev)，其中部分源自 Feather。详见[第三方许可声明](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/THIRD_PARTY_NOTICES.md)。
 
 DSH Project Icons 是由社区独立维护的插件。
