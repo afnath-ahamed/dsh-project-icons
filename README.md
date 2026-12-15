@@ -1,37 +1,38 @@
-# DSH Project Icons
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" alt="DSH Project Icons banner showing workspace customization features and the installation path" width="100%" />
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="112" height="112" alt="DSH Project Icons logo">
 </p>
 
-<p align="center"><strong>Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.</strong></p>
+<h1 align="center">DSH Project Icons</h1>
+
+<p align="center">Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.</p>
 
 <p align="center">
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest"><img src="https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&amp;label=release&amp;color=e05d44" alt="Latest GitHub release" /></a>
-  <a href="https://www.npmjs.com/package/dsh-project-icons"><img src="https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&amp;logo=npm&amp;label=downloads&amp;color=4c1" alt="Monthly npm downloads" /></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-e05d44?style=flat-square" alt="MIT license" /></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions"><img src="https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&amp;logo=github" alt="GitHub Discussions" /></a>
-</p>
-
-<p align="center"><i>"Give every DeepSeek Harness workspace its own visual identity — offline, lightweight, and native."</i></p>
-
----
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="72" height="72" alt="DSH Project Icons logo" />
+  <strong>English</strong> · <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md">简体中文</a> ·
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest"><img src="https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&amp;label=release&amp;color=e05d44" alt="Latest GitHub release"></a>
+  <a href="https://www.npmjs.com/package/dsh-project-icons"><img src="https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&amp;logo=npm&amp;label=downloads&amp;color=4c1" alt="Monthly npm downloads"></a>
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-e05d44?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions"><img src="https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&amp;logo=github" alt="GitHub Discussions"></a>
+</p>
+
+<p align="center">
   <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
-  <a href="#getting-started">Install</a> ·
+  <a href="#quick-start">Install</a> ·
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
-## Overview
+<p align="center">
+  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons banner showing workspace customization features and the installation path">
+</p>
 
 **Public beta** · Tested with DeepSeek Harness `0.3.0-rc.1` on Windows Desktop.
+
+---
+
+## Overview
 
 ### Demo
 
@@ -57,25 +58,6 @@ Recorded with the plugin’s browser test fixture.
 - **Favorites and recent icons**, plus JSON import and export for your settings.
 - **English and Simplified Chinese.** Follow the Harness language or switch manually.
 
-## Architecture & Tech Stack
-
-- **Client bundle:** Minified browser IIFE (`client.js`, built with `esbuild`, zero runtime dependencies; `index.js` is an intentional host no-op).
-- **DSH integration:** Registers a `workspace` context menu entry and `contextMenu.icon` slot via the host's React instance, keeping native sidebar rows intact.
-- **Testing:** 22 unit tests (**Vitest + jsdom**) and 39 browser tests (**Playwright** on Chromium & Firefox).
-
-### Performance
-
-The built client is about **273 KiB**. The picker renders **72 icons** or **48 emoji** per page. These are approximate measurements from the local Chromium fixture with style and layout forced.
-
-| Action | Time |
-| --- | --- |
-| Open the dialog for the first time | ~50 ms |
-| Open the dialog again | ~6 ms |
-| Search keystroke | ~1–2 ms |
-| Switch tabs | ~0.2–2 ms |
-
-To reproduce the measurements, start `node tests/browser/server.mjs` in one terminal, then run `node scripts/profile.mjs` in a second terminal.
-
 ## Getting Started
 
 ### Quick start
@@ -96,6 +78,23 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 ```
 
 For a local checkout, select the repository directory in **Plugins → Add plugin**.
+
+## Architecture & Performance
+
+- **Client bundle:** Minified browser IIFE (`client.js`, built with `esbuild`, zero runtime dependencies; `index.js` is an intentional host no-op).
+- **DSH integration:** Registers a `workspace` context menu entry and `contextMenu.icon` slot via the host’s React instance, keeping native sidebar rows intact.
+- **Testing:** 22 unit tests (**Vitest + jsdom**) and 39 browser tests (**Playwright** on Chromium & Firefox).
+
+The built client is about **273 KiB**. The picker renders **72 icons** or **48 emoji** per page. These are approximate measurements from the local Chromium fixture with style and layout forced.
+
+| Action | Time |
+| --- | --- |
+| Open the dialog for the first time | ~50 ms |
+| Open the dialog again | ~6 ms |
+| Search keystroke | ~1–2 ms |
+| Switch tabs | ~0.2–2 ms |
+
+To reproduce the measurements, start `node tests/browser/server.mjs` in one terminal, then run `node scripts/profile.mjs` in a second terminal.
 
 ## Project Directory Tree
 
@@ -121,9 +120,7 @@ dsh-project-icons/
 └── package.json           # Package metadata, engines.dsh range & scripts
 ```
 
-## Security Governance
-
-### Privacy
+## Privacy & Security
 
 The plugin runs offline and stores appearance preferences in your browser’s `localStorage`. It resizes images on your device, sends no telemetry, and does not access conversations. See the [privacy notes](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md).
 
