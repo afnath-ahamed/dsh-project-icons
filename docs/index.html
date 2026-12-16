@@ -174,6 +174,7 @@
     }
     .pill-ok { color: var(--mint); background: rgba(99, 230, 212, .12); border-color: rgba(99, 230, 212, .35); box-shadow: inset 0 1px 0 rgba(99, 230, 212, .22), 0 4px 14px rgba(99, 230, 212, .16); }
     .pill-muted { color: var(--muted); background: rgba(255, 255, 255, .04); }
+    .compat-note { color: var(--muted); font-size: .9rem; margin: 14px 2px 0; }
     footer { color: var(--muted); font-size: .9rem; margin-top: 64px; }
     .footer-inner { border-top: 1px solid var(--border); padding-top: 20px; }
     .footer-links { gap: 16px; margin: 8px 0 0; }
@@ -183,7 +184,7 @@
 <body>
 <header class="wrap">
   <div class="topbar">
-    <span class="badge"><a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest">v0.2.8</a> <span data-i18n="badge">· Public beta · MIT</span></span>
+    <span class="badge"><a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest">v0.2.9</a> <span data-i18n="badge">· Public beta · MIT</span></span>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="zh" aria-pressed="false">简体中文</button>
@@ -235,7 +236,7 @@
     <div class="card"><h3 data-i18n="f3Title">Native sidebar</h3><p data-i18n="f3Body">Only the folder glyph changes; menus, clicks, and titles stay untouched.</p></div>
     <div class="card"><h3 data-i18n="f4Title">Private by design</h3><p data-i18n="f4Body">Offline, no telemetry, no conversation access. Favorites and settings stay in localStorage with JSON export/import.</p></div>
     <div class="card"><h3 data-i18n="f5Title">Bilingual</h3><p data-i18n="f5Body">English and Simplified Chinese, following the Harness language or switched manually.</p></div>
-    <div class="card"><h3 data-i18n="f6Title">Open source</h3><p data-i18n="f6Body">MIT licensed, ~273 KiB bundle, backed by unit and browser tests.</p></div>
+    <div class="card"><h3 data-i18n="f6Title">Open source</h3><p data-i18n="f6Body">MIT licensed, ~273 KiB bundle, verified with unit, browser, and real-app CI tests.</p></div>
   </div>
 
   <h2 id="install" data-i18n="installHeading">Install</h2>
@@ -264,21 +265,30 @@
         </thead>
         <tbody>
           <tr>
-            <td data-i18n="compatRow1">DeepSeek Harness <code>0.3.0-rc.1</code> on Windows Desktop</td>
+            <td data-i18n="compatRow1">DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop</td>
             <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow2">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
+            <td data-i18n="compatRow2">DeepSeek Harness <code>0.3.0-rc.2</code> in a web browser (Chromium)</td>
+            <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
+          </tr>
+          <tr>
+            <td data-i18n="compatRow3">DeepSeek Harness <code>0.3.0-rc.2</code> on Linux (web app, driven in CI)</td>
+            <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
+          </tr>
+          <tr>
+            <td data-i18n="compatRow4">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
             <td><span class="pill pill-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.7</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow3">DeepSeek Harness Web, macOS, or Linux</td>
+            <td data-i18n="compatRow5">macOS</td>
             <td><span class="pill pill-muted" data-i18n="statusUnverified">Unverified</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
+  <p class="compat-note" data-i18n="compatNote">The web checks run in CI on a Linux runner: it installs Harness, adds this plugin, starts <code>dsh web</code>, and drives the sidebar with Playwright (menu entry, picker, single glyph, reload persistence, and Reset). See <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> and <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>.</p>
 
 </main>
 <footer class="wrap">
@@ -288,7 +298,9 @@
       <ul class="footer-links">
         <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md" data-i18n="linkChangelog">Changelog</a></li>
         <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/PRIVACY.md" data-i18n="linkPrivacy">Privacy</a></li>
+        <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/security/policy" data-i18n="linkSecurity">Security</a></li>
         <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE" data-i18n="linkLicense">MIT License</a></li>
+        <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions" data-i18n="linkDiscussions">Discussions</a></li>
         <li><a href="https://github.com/afnath-ahamed/dsh-project-icons/issues" data-i18n="linkIssues">Issues</a></li>
       </ul>
     </nav>
@@ -310,18 +322,21 @@
       f3Title: "Native sidebar", f3Body: "Only the folder glyph changes; menus, clicks, and titles stay untouched.",
       f4Title: "Private by design", f4Body: "Offline, no telemetry, no conversation access. Favorites and settings stay in localStorage with JSON export/import.",
       f5Title: "Bilingual", f5Body: "English and Simplified Chinese, following the Harness language or switched manually.",
-      f6Title: "Open source", f6Body: "MIT licensed, ~273 KiB bundle, backed by unit and browser tests.",
+      f6Title: "Open source", f6Body: "MIT licensed, ~273 KiB bundle, verified with unit, browser, and real-app CI tests.",
       installHeading: "Install",
       installStep1: "In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:",
       installStep2: "Restart Harness, open a workspace’s <strong>⋯</strong> menu, choose <strong>Customize Project</strong>, and click <strong>Save</strong>.",
       installReset: "To restore the default folder icon, open <strong>Customize Project</strong>, choose <strong>Reset</strong>, and click <strong>Save</strong>.",
       installCliLabel: "Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):",
       compatHeading: "Compatibility", compatEnv: "Environment", compatStatus: "Status",
-      compatRow1: "DeepSeek Harness <code>0.3.0-rc.1</code> on Windows Desktop", statusTested: "Tested",
-      compatRow2: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
-      compatRow3: "DeepSeek Harness Web, macOS, or Linux", statusUnverified: "Unverified",
+      compatRow1: "DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop", statusTested: "Tested",
+      compatRow2: "DeepSeek Harness <code>0.3.0-rc.2</code> in a web browser (Chromium)",
+      compatRow3: "DeepSeek Harness <code>0.3.0-rc.2</code> on Linux (web app, driven in CI)",
+      compatRow4: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
+      compatRow5: "macOS", statusUnverified: "Unverified",
+      compatNote: 'The web checks run in CI on a Linux runner: it installs Harness, adds this plugin, starts <code>dsh web</code>, and drives the sidebar with Playwright (menu entry, picker, single glyph, reload persistence, and Reset). See <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> and <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>.',
       footerNote: "DSH Project Icons is an independent community plugin, not an official DeepSeek product.",
-      linkChangelog: "Changelog", linkPrivacy: "Privacy", linkLicense: "MIT License", linkIssues: "Issues",
+      linkChangelog: "Changelog", linkPrivacy: "Privacy", linkSecurity: "Security", linkLicense: "MIT License", linkDiscussions: "Discussions", linkIssues: "Issues",
       copy: "Copy", copied: "Copied"
     },
     zh: {
@@ -338,18 +353,21 @@
       f3Title: "保留原有侧栏", f3Body: "仅替换文件夹图标；原有菜单、点击交互与标题完全不变。",
       f4Title: "注重隐私", f4Body: "完全离线、无遥测、不访问对话内容，收藏与设置仅保存在 localStorage 并支持 JSON 导出/导入。",
       f5Title: "中英双语", f5Body: "支持简体中文与英文，可跟随 Harness 语言或手动切换。",
-      f6Title: "开源可靠", f6Body: "MIT 许可，约 273 KiB 构建产物，具备单元测试与浏览器测试。",
+      f6Title: "开源可靠", f6Body: "MIT 许可，约 273 KiB 构建产物，具备单元测试、浏览器测试与真实应用 CI 验证。",
       installHeading: "安装",
       installStep1: "在 DeepSeek Harness 中打开 <strong>插件 → 添加插件</strong>，输入：",
       installStep2: "重启 Harness，打开工作区的 <strong>⋯</strong> 菜单，选择 <strong>自定义项目</strong>，然后点击 <strong>保存</strong>。",
       installReset: "要恢复默认文件夹图标，请打开 <strong>自定义项目</strong>，点击 <strong>重置</strong>，再点击 <strong>保存</strong>。",
       installCliLabel: "或通过 Harness 命令行安装（将 <code>PROFILE_NAME</code> 替换为你的配置名）：",
       compatHeading: "兼容性", compatEnv: "环境", compatStatus: "状态",
-      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.1</code>", statusTested: "已验证",
-      compatRow2: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
-      compatRow3: "DeepSeek Harness 网页版、macOS 或 Linux", statusUnverified: "尚未验证",
+      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.2</code>", statusTested: "已验证",
+      compatRow2: "浏览器版 DeepSeek Harness <code>0.3.0-rc.2</code>（Chromium）",
+      compatRow3: "Linux 上的 DeepSeek Harness <code>0.3.0-rc.2</code>（网页版，CI 自动验证）",
+      compatRow4: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
+      compatRow5: "macOS", statusUnverified: "尚未验证",
+      compatNote: '网页版验证在 CI 中运行：任务在 Linux 运行器上安装 Harness、安装本插件、启动 <code>dsh web</code>，并用 Playwright 操作侧边栏（确认菜单项、选择器、只渲染一个图标、刷新保留及重置恢复）。参见 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> 与 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>。',
       footerNote: "DSH Project Icons 是由社区独立维护的插件，并非 DeepSeek 官方产品。",
-      linkChangelog: "更新日志", linkPrivacy: "隐私说明", linkLicense: "MIT 许可证", linkIssues: "问题反馈",
+      linkChangelog: "更新日志", linkPrivacy: "隐私说明", linkSecurity: "安全策略", linkLicense: "MIT 许可证", linkDiscussions: "讨论区", linkIssues: "问题反馈",
       copy: "复制", copied: "已复制"
     }
   };
