@@ -42,7 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Install DeepSeek Harness and the local plugin
         run: |
-          npm i -g @deepseek-ai/dsh@0.3.0-rc.2 pnpm
+          npm i -g @deepseek-ai/dsh@0.4.0-rc.1 pnpm
           export DSH_HOME="$RUNNER_TEMP/dsh-home"
           echo "DSH_HOME=$DSH_HOME" >> "$GITHUB_ENV"
           dsh plugin --profile web add "$PWD"
