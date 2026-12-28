@@ -30,11 +30,27 @@ const clickByText = (text) => page.evaluate((label) => {
 }, text)
 
 const openMenu = async () => {
-  await page.evaluate(() => {
-    const row = document.querySelector('[data-row-key^="workspace:"]')
-    if (row) row.querySelector('[data-context-menu-trigger]')?.click()
-  })
-  await page.waitForTimeout(800)
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (await page.locator('[role="menu"]').count()) return true
+    const clicked = await page.evaluate(() => {
+      const row = document.querySelector('[data-row-key^="workspace:"]')
+      const trigger = row?.querySelector('[data-context-menu-trigger]')
+      if (!trigger) return false
+      trigger.click()
+      return true
+    })
+    if (clicked) {
+      try {
+        await page.waitForSelector('[role="menu"]', { state: 'visible', timeout: 4000 })
+        return true
+      } catch {
+        // The menu may still be resolving its entries; retry.
+      }
+    } else {
+      await page.waitForTimeout(500)
+    }
+  }
+  return Boolean(await page.locator('[role="menu"]').count())
 }
 
 const menuItems = () => page.evaluate(() => {
@@ -67,10 +83,29 @@ const glyphState = () => page.evaluate(() => {
   }
 })
 
+const waitForState = async (read, ok, timeout = 8000) => {
+  const deadline = Date.now() + timeout
+  let value = await read()
+  while (!ok(value) && Date.now() < deadline) {
+    await page.waitForTimeout(150)
+    value = await read()
+  }
+  return value
+}
+
+const waitForPicker = async () => {
+  try {
+    await page.waitForSelector('dialog.dpi-picker', { state: 'visible', timeout: 8000 })
+  } catch {
+    // Reported by the picker dialog check below.
+  }
+}
+
 try {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 })
   await page.waitForSelector('[data-row-key^="workspace:"]', { timeout: 90000 })
   await page.waitForTimeout(3000)
+  await page.waitForSelector('style[data-plugin-css="dsh-project-icons"]', { timeout: 15000 }).catch(() => {})
 
   check('plugin stylesheet is injected', await page.evaluate(
     () => Boolean(document.querySelector('style[data-plugin-css="dsh-project-icons"]')),
@@ -96,7 +131,7 @@ try {
     const item = menu && [...menu.querySelectorAll('[role="menuitem"]')].find((el) => /Customize Project/i.test(el.textContent || ''))
     item?.click()
   })
-  await page.waitForTimeout(1500)
+  await waitForPicker()
   check('picker dialog opens', await page.evaluate(() => Boolean(document.querySelector('dialog.dpi-picker'))))
 
   const pickedIcon = await page.evaluate(() => {
@@ -124,9 +159,12 @@ try {
     button.click()
     return true
   }))
-  await page.waitForTimeout(1500)
+  await page.waitForFunction(() => !document.querySelector('dialog.dpi-picker'), null, { timeout: 8000 }).catch(() => {})
 
-  const afterSave = await glyphState()
+  const afterSave = await waitForState(
+    glyphState,
+    (state) => state.visibleGlyphs === 1 && state.wrapper && !state.nativeVisible,
+  )
   check(
     'exactly one glyph is visible after Save',
     afterSave.visibleGlyphs === 1 && afterSave.wrapper && !afterSave.nativeVisible,
@@ -135,8 +173,11 @@ try {
 
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.waitForSelector('[data-row-key^="workspace:"]', { timeout: 90000 })
-  await page.waitForTimeout(3000)
-  const afterReload = await glyphState()
+  await page.waitForSelector('style[data-plugin-css="dsh-project-icons"]', { timeout: 15000 }).catch(() => {})
+  const afterReload = await waitForState(
+    glyphState,
+    (state) => state.visibleGlyphs === 1 && state.wrapper && !state.nativeVisible,
+  )
   check(
     'icon survives a page reload',
     afterReload.visibleGlyphs === 1 && afterReload.wrapper && !afterReload.nativeVisible,
@@ -149,7 +190,7 @@ try {
     const item = menu && [...menu.querySelectorAll('[role="menuitem"]')].find((el) => /Customize Project/i.test(el.textContent || ''))
     item?.click()
   })
-  await page.waitForTimeout(1500)
+  await waitForPicker()
   const resetClicked = await page.evaluate(() => {
     const dialog = document.querySelector('dialog.dpi-picker')
     const button = dialog && [...dialog.querySelectorAll('button')].find((b) => (b.textContent || '').trim() === 'Reset')
@@ -163,8 +204,11 @@ try {
     const button = dialog && [...dialog.querySelectorAll('button')].find((b) => (b.textContent || '').trim() === 'Save')
     button?.click()
   })
-  await page.waitForTimeout(1500)
-  const afterReset = await glyphState()
+  await page.waitForFunction(() => !document.querySelector('dialog.dpi-picker'), null, { timeout: 8000 }).catch(() => {})
+  const afterReset = await waitForState(
+    glyphState,
+    (state) => !state.wrapper && state.nativeVisible,
+  )
   check(
     'Reset restores the native folder glyph',
     resetClicked && !afterReset.wrapper && afterReset.nativeVisible,
