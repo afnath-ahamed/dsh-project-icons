@@ -1,32 +1,14 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="112" height="112" alt="DSH Project Icons 图标">
-</p>
+# DSH Project Icons
 
-<h1 align="center">DSH Project Icons</h1>
+为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。
 
-<p align="center">为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。</p>
+**简体中文** · [English](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md)
 
-<p align="center">
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.md">English</a> · <strong>简体中文</strong>
-</p>
+[![GitHub 最新版本](https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&label=release&color=e05d44)](https://github.com/afnath-ahamed/dsh-project-icons/releases/latest) [![npm 每月下载量](https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&logo=npm&label=downloads&color=4c1)](https://www.npmjs.com/package/dsh-project-icons) [![MIT 许可证](https://img.shields.io/badge/license-MIT-e05d44?style=flat-square)](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE) [![GitHub 讨论区](https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&logo=github)](https://github.com/afnath-ahamed/dsh-project-icons/discussions)
 
-<p align="center">
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest"><img src="https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&amp;label=release&amp;color=e05d44" alt="GitHub 最新版本"></a>
-  <a href="https://www.npmjs.com/package/dsh-project-icons"><img src="https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&amp;logo=npm&amp;label=downloads&amp;color=4c1" alt="npm 每月下载量"></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-e05d44?style=flat-square" alt="MIT 许可证"></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions"><img src="https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&amp;logo=github" alt="GitHub 讨论区"></a>
-</p>
+[网站](https://afnath-ahamed.github.io/dsh-project-icons/) · [安装](#快速开始) · [更新日志](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md) · [贡献指南](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md)
 
-<p align="center">
-  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">网站</a> ·
-  <a href="#快速开始">安装</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">更新日志</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">贡献指南</a>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons 横幅，展示工作区图标自定义功能和安装路径">
-</p>
+![DSH Project Icons 横幅，展示工作区图标自定义功能和安装路径](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp)
 
 **公开测试版** · 已在 Windows 桌面版 DeepSeek Harness `0.4.0-rc.1` 上验证。
 
@@ -36,13 +18,9 @@
 
 ### 演示
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif" width="600" alt="在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭">
-</p>
+![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-<p align="center">
-  演示使用插件的浏览器测试环境录制。<a href="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png">查看自定义对话框的静态截图</a>。
-</p>
+演示使用插件的浏览器测试环境录制。[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
 
 ### 兼容性
 

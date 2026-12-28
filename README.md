@@ -1,32 +1,14 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/logo.png" width="112" height="112" alt="DSH Project Icons logo">
-</p>
+# DSH Project Icons
 
-<h1 align="center">DSH Project Icons</h1>
+Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.
 
-<p align="center">Customize DeepSeek Harness workspace icons, colors, emoji, and images while keeping the native sidebar.</p>
+**English** · [简体中文](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md)
 
-<p align="center">
-  <strong>English</strong> · <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/README.zh-CN.md">简体中文</a>
-</p>
+[![Latest GitHub release](https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&label=release&color=e05d44)](https://github.com/afnath-ahamed/dsh-project-icons/releases/latest) [![Monthly npm downloads](https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&logo=npm&label=downloads&color=4c1)](https://www.npmjs.com/package/dsh-project-icons) [![MIT license](https://img.shields.io/badge/license-MIT-e05d44?style=flat-square)](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE) [![GitHub discussions](https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&logo=github)](https://github.com/afnath-ahamed/dsh-project-icons/discussions)
 
-<p align="center">
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/releases/latest"><img src="https://img.shields.io/github/v/release/afnath-ahamed/dsh-project-icons?style=flat-square&amp;label=release&amp;color=e05d44" alt="Latest GitHub release"></a>
-  <a href="https://www.npmjs.com/package/dsh-project-icons"><img src="https://img.shields.io/npm/dm/dsh-project-icons?style=flat-square&amp;logo=npm&amp;label=downloads&amp;color=4c1" alt="Monthly npm downloads"></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-e05d44?style=flat-square" alt="MIT license"></a>
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/discussions"><img src="https://img.shields.io/badge/GitHub-discussions-0e8ac2?style=flat-square&amp;logo=github" alt="GitHub Discussions"></a>
-</p>
+[Website](https://afnath-ahamed.github.io/dsh-project-icons/) · [Install](#quick-start) · [Changelog](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md) · [Contributing](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md)
 
-<p align="center">
-  <a href="https://afnath-ahamed.github.io/dsh-project-icons/">Website</a> ·
-  <a href="#quick-start">Install</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/CONTRIBUTING.md">Contributing</a>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp" width="880" alt="DSH Project Icons banner showing workspace customization features and the installation path">
-</p>
+![DSH Project Icons banner showing workspace customization features and the installation path](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/readme-banner.webp)
 
 **Public beta** · Tested with DeepSeek Harness `0.4.0-rc.1` on Windows Desktop.
 
@@ -36,13 +18,9 @@
 
 ### Demo
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif" width="600" alt="The Customize Project dialog changes a workspace folder to a teal rocket">
-</p>
+![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-<p align="center">
-  Recorded with the plugin’s browser test fixture. <a href="https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png">View a still of the customization dialog</a>.
-</p>
+Recorded with the plugin’s browser test fixture. [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
 
 ### Compatibility
 

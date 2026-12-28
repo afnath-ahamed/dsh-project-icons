@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.11
+
+- **The Plugins → Overview tab now renders the whole document.** DSH's Plugins page renders a bundle's detail document as Markdown and intentionally omits raw HTML. The README's centered logo, `<h1>`, badges, banner, demo GIF and caption were raw HTML, so the in-app Overview showed empty "Overview" and "Demo" headings and only the Markdown sections. `README.md` and `README.zh-CN.md` are now pure Markdown: the banner, demo GIF, badges and links are all kept as standard Markdown images and links, so the Overview displays the demo animation, banner and badges too. Only the centering and fixed image widths are gone; GitHub loses those cosmetic touches as well.
+- **Localized detail documents.** Added `locale/en.json` and `locale/zh.json` following the official bundle convention; `meta.detail` points the English UI at `README.md` and the Chinese UI at `README.zh-CN.md`, and the Plugins card title/description follow the interface language. Both locale files ship in the npm package.
+- No runtime code changed: `index.js` and `client.js` are untouched. The release exists so the fixed Overview reaches the app through the normal npm update.
+
 ## 0.2.10
 
 - **Restored DSH 0.4.x support.** `engines.dsh` was `>=0.2.2-rc.5 <0.4.0-0`, which does not match `0.4.0-rc.1` (or any 0.4.x), so DSH refused to load the plugin: it reported `incompatible-version` and no plugin code ran. The range is now `>=0.2.2-rc.5 <0.5.0-0`, which accepts 0.4.0 prereleases, 0.4.0 and 0.4.x while still rejecting 0.5.x.
