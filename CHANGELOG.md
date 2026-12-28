@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.10
+
+- **Restored DSH 0.4.x support.** `engines.dsh` was `>=0.2.2-rc.5 <0.4.0-0`, which does not match `0.4.0-rc.1` (or any 0.4.x), so DSH refused to load the plugin: it reported `incompatible-version` and no plugin code ran. The range is now `>=0.2.2-rc.5 <0.5.0-0`, which accepts 0.4.0 prereleases, 0.4.0 and 0.4.x while still rejecting 0.5.x.
+- Checked every surface the plugin uses against the installed 0.4.0-rc.1 sources and found them unchanged: `ctx.contextMenus.register` with `target: 'workspace'` and the `{ workspaceId, displayTitle }` payload, the keyed `contextMenu.icon` slot, `ctx.slots.inject`, `ctx.effect`, the `window.__ModuleLoader__` client pattern with `require('react')`, and the sidebar row DOM (`data-row-key="workspace:..."`, folder `span` first direct child).
+- No functional code changed, so the rebuilt `client.js` is byte-identical to 0.2.9. This release is a compatibility declaration.
+- README compatibility tables and the Linux real-app CI updated to DeepSeek Harness 0.4.0-rc.1.
+
 ## 0.2.9
 
 - **The compatibility table now states what was actually tested.** Plugin 0.2.8 was confirmed on a real Harness `0.3.0-rc.2` web app on Windows and, separately, on Linux by a new CI job. The table separates desktop, browser, and Linux, and lists macOS as still unverified instead of lumping it with Linux in one "unverified" row.

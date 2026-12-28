@@ -265,23 +265,27 @@
         </thead>
         <tbody>
           <tr>
-            <td data-i18n="compatRow1">DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop</td>
+            <td data-i18n="compatRow1">DeepSeek Harness <code>0.4.0-rc.1</code> on Windows Desktop</td>
             <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow2">DeepSeek Harness <code>0.3.0-rc.2</code> in a web browser (Chromium)</td>
+            <td data-i18n="compatRow2">DeepSeek Harness <code>0.4.0-rc.1</code> in a web browser (Chromium)</td>
             <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow3">DeepSeek Harness <code>0.3.0-rc.2</code> on Linux (web app, driven in CI)</td>
+            <td data-i18n="compatRow3">DeepSeek Harness <code>0.4.0-rc.1</code> on Linux (web app, driven in CI)</td>
             <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow4">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
+            <td data-i18n="compatRow4">DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop</td>
+            <td><span class="pill pill-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.9</span></td>
+          </tr>
+          <tr>
+            <td data-i18n="compatRow5">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
             <td><span class="pill pill-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.7</span></td>
           </tr>
           <tr>
-            <td data-i18n="compatRow5">macOS</td>
+            <td data-i18n="compatRow6">macOS</td>
             <td><span class="pill pill-muted" data-i18n="statusUnverified">Unverified</span></td>
           </tr>
         </tbody>
@@ -329,11 +333,12 @@
       installReset: "To restore the default folder icon, open <strong>Customize Project</strong>, choose <strong>Reset</strong>, and click <strong>Save</strong>.",
       installCliLabel: "Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):",
       compatHeading: "Compatibility", compatEnv: "Environment", compatStatus: "Status",
-      compatRow1: "DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop", statusTested: "Tested",
-      compatRow2: "DeepSeek Harness <code>0.3.0-rc.2</code> in a web browser (Chromium)",
-      compatRow3: "DeepSeek Harness <code>0.3.0-rc.2</code> on Linux (web app, driven in CI)",
-      compatRow4: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
-      compatRow5: "macOS", statusUnverified: "Unverified",
+      compatRow1: "DeepSeek Harness <code>0.4.0-rc.1</code> on Windows Desktop", statusTested: "Tested",
+      compatRow2: "DeepSeek Harness <code>0.4.0-rc.1</code> in a web browser (Chromium)",
+      compatRow3: "DeepSeek Harness <code>0.4.0-rc.1</code> on Linux (web app, driven in CI)",
+      compatRow4: "DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.9",
+      compatRow5: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
+      compatRow6: "macOS", statusUnverified: "Unverified",
       compatNote: 'The web checks run in CI on a Linux runner: it installs Harness, adds this plugin, starts <code>dsh web</code>, and drives the sidebar with Playwright (menu entry, picker, single glyph, reload persistence, and Reset). See <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> and <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>.',
       footerNote: "DSH Project Icons is an independent community plugin, not an official DeepSeek product.",
       linkChangelog: "Changelog", linkPrivacy: "Privacy", linkSecurity: "Security", linkLicense: "MIT License", linkDiscussions: "Discussions", linkIssues: "Issues",
@@ -360,11 +365,12 @@
       installReset: "要恢复默认文件夹图标，请打开 <strong>自定义项目</strong>，点击 <strong>重置</strong>，再点击 <strong>保存</strong>。",
       installCliLabel: "或通过 Harness 命令行安装（将 <code>PROFILE_NAME</code> 替换为你的配置名）：",
       compatHeading: "兼容性", compatEnv: "环境", compatStatus: "状态",
-      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.2</code>", statusTested: "已验证",
-      compatRow2: "浏览器版 DeepSeek Harness <code>0.3.0-rc.2</code>（Chromium）",
-      compatRow3: "Linux 上的 DeepSeek Harness <code>0.3.0-rc.2</code>（网页版，CI 自动验证）",
-      compatRow4: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
-      compatRow5: "macOS", statusUnverified: "尚未验证",
+      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.4.0-rc.1</code>", statusTested: "已验证",
+      compatRow2: "浏览器版 DeepSeek Harness <code>0.4.0-rc.1</code>（Chromium）",
+      compatRow3: "Linux 上的 DeepSeek Harness <code>0.4.0-rc.1</code>（网页版，CI 自动验证）",
+      compatRow4: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.2</code>", statusLegacy: "已验证（插件 0.2.9 及更早）",
+      compatRow5: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
+      compatRow6: "macOS", statusUnverified: "尚未验证",
       compatNote: '网页版验证在 CI 中运行：任务在 Linux 运行器上安装 Harness、安装本插件、启动 <code>dsh web</code>，并用 Playwright 操作侧边栏（确认菜单项、选择器、只渲染一个图标、刷新保留及重置恢复）。参见 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> 与 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>。',
       footerNote: "DSH Project Icons 是由社区独立维护的插件，并非 DeepSeek 官方产品。",
       linkChangelog: "更新日志", linkPrivacy: "隐私说明", linkSecurity: "安全策略", linkLicense: "MIT 许可证", linkDiscussions: "讨论区", linkIssues: "问题反馈",
