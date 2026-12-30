@@ -88,24 +88,46 @@ The [CI workflow](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.
 
 ```text
 dsh-project-icons/
+├── .github/                 # CI workflows and issue templates
+├── index.js                 # Host entry (intentional no-op)
+├── client.js                # Generated browser bundle
+├── icon.svg                 # Plugin icon
 ├── src/
-│   ├── client.js          # Client entry & contextMenu.icon slot registration
-│   ├── integration.js     # Workspace menu entry, row decoration & MutationObserver
-│   ├── picker.js          # Customize Project dialog (icons, emoji, image, favorites, i18n)
-│   ├── picker.css         # Dialog styling & CSS rule hiding native folder glyph
-│   ├── icons.js           # Compact icon catalog decoder & memoized renderer
-│   ├── icon-catalog.js    # Generated 1,543 Lucide icon catalog
-│   ├── render.js          # Renders icon / emoji / image / default styles into DOM nodes
-│   └── storage.js         # localStorage state, defaults, import & export
+│   ├── client.js            # Client entry and menu icon registration
+│   ├── integration.js       # Workspace menu and sidebar integration
+│   ├── picker.js            # Customize Project dialog
+│   ├── picker.css           # Dialog and sidebar styling
+│   ├── icons.js             # Cached icon decoding and SVG rendering
+│   ├── icon-catalog.js      # Generated catalog of 1,543 Lucide icons
+│   ├── render.js            # Icon, emoji, and image rendering
+│   └── storage.js           # Local preferences, import, and export
+├── scripts/
+│   ├── analysis/            # Repository and dead-file analysis
+│   ├── ci/                  # Harness integration checks
+│   ├── build-icons.mjs      # Icon catalog generation
+│   ├── build-test-react.mjs # React test fixture generation
+│   ├── banner-to-png.mjs    # Banner conversion
+│   ├── observer-cost.mjs    # Observer performance measurements
+│   └── profile.mjs          # Performance profiling
+├── locale/
+│   ├── en.json              # English
+│   └── zh.json              # Simplified Chinese
+├── docs/
+│   ├── index.html           # Project website
+│   ├── banner.svg
+│   ├── banner.png
+│   ├── logo.png
+│   ├── readme-banner.webp
+│   ├── demo.gif
+│   └── picker.png
 ├── tests/
-│   ├── unit/              # Vitest + jsdom unit tests
-│   └── browser/           # Playwright E2E, picker & bundle tests (Chromium + Firefox)
-├── scripts/               # Icon builder, React fixture, profiling & dead-file analysis
-├── docs/                  # GitHub Pages site, logo, banner, demo GIF & screenshots
-├── index.js               # Host-side plugin entry (intentional no-op)
-├── client.js              # Generated esbuild browser bundle
-├── cordis.patch.yml       # Auto-profile patch for `dsh plugin add`
-└── package.json           # Package metadata, engines.dsh range & scripts
+│   ├── browser/             # Playwright tests
+│   └── unit/                # Vitest and jsdom tests
+├── cordis.patch.yml         # Harness plugin registration
+├── playwright.config.js
+├── vitest.config.js
+├── package-lock.json
+└── package.json
 ```
 
 ## Privacy & Security
