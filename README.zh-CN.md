@@ -20,23 +20,18 @@
 
 ![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-演示在 DeepSeek Harness 网页版中录制。[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
+演示在 DeepSeek Harness 网页版中录制。[观看项目图标自定义演示](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)。
 
 ### 兼容性
 
-| 环境 | 状态 |
+| 环境 | 要求或测试情况 |
 | --- | --- |
-| Windows 桌面版 DeepSeek Harness `0.4.0-rc.1` | 已验证 |
-| 浏览器版 DeepSeek Harness `0.4.0-rc.1`（Chromium） | 已验证 |
-| Linux 上的 DeepSeek Harness `0.4.0-rc.1`（网页版，CI 自动验证） | 已验证 |
-| Windows 桌面版 DeepSeek Harness `0.3.0-rc.2` | 已验证（插件 0.2.9 及更早） |
-| Windows 桌面版 DeepSeek Harness `0.2.2-rc.5` | 已验证（插件 0.2.7 及更早） |
-| macOS | 尚未验证 |
-
-网页版验证在 CI 中运行：任务在 Linux 运行器上安装 Harness、安装本插件、启动
-`dsh web`，并用 Playwright 操作侧边栏，确认菜单项、图标选择器、只渲染一个图标、
-重新加载后仍然保留，以及重置后恢复文件夹图标。参见 `.github/workflows/ci.yml`
-与 `scripts/ci/real-app-check.mjs`。
+| Windows 桌面版 | 已在 DeepSeek Harness `0.4.0-rc.1` 上测试。 |
+| 网页版 | 已在 Chromium 中测试 DeepSeek Harness `0.4.0-rc.1`。 |
+| Linux | CI 使用 Playwright 在 Chromium 中测试 DeepSeek Harness `0.4.0-rc.1` 网页版，验证项目图标选择器能否正常工作，并确认重新加载页面后仍保留自定义图标。 |
+| Windows 桌面版 | 已在 DeepSeek Harness `0.3.0-rc.2` 上测试，测试覆盖至插件版本 `0.2.9`。 |
+| Windows 桌面版 | 已在 DeepSeek Harness `0.2.2-rc.5` 上测试，测试覆盖至插件版本 `0.2.7`。 |
+| macOS | 尚未验证。 |
 
 ## 主要功能
 
@@ -71,7 +66,6 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 
 - **客户端产物：** 使用 `esbuild` 打包的压缩浏览器 IIFE（`client.js`，零运行时依赖；`index.js` 为刻意保留的宿主端空实现）。
 - **DSH 集成：** 注册 `workspace` 右键菜单项并通过宿主 React 实例注入 `contextMenu.icon` 插槽，保持原有侧栏行结构不变。
-- **测试覆盖：** 22 项单元测试（**Vitest + jsdom**）与 39 项浏览器测试（**Playwright**，覆盖 Chromium 与 Firefox）。
 
 客户端构建产物约为 **273 KiB**。选择器每页显示 **72 个图标**或 **48 个表情符号**。以下为本地 Chromium 测试环境中强制重新计算样式与布局后得出的近似耗时。
 
@@ -84,28 +78,56 @@ dsh plugin --profile PROFILE_NAME add dsh-project-icons
 
 要复现测量结果，请在一个终端运行 `node tests/browser/server.mjs`，再在另一个终端运行 `node scripts/profile.mjs`。
 
+### 测试
+
+测试套件包含 22 项使用 Vitest 和 jsdom 的单元测试，以及 39 项通过 Playwright 在 Chromium 和 Firefox 中运行的浏览器测试。
+
+[CI 工作流](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml)会运行[网页版测试](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs)，验证图标选择器能否打开、保存后是否只显示一个图标、重新加载页面后是否保留自定义图标，以及点击 **重置** 后是否恢复默认文件夹图标。
+
 ## 项目目录结构
 
 ```text
 dsh-project-icons/
+├── .github/                 # CI 工作流和议题模板
+├── index.js                 # 宿主端入口（空实现）
+├── client.js                # 构建生成的浏览器脚本
+├── icon.svg                 # 插件图标
 ├── src/
-│   ├── client.js          # 客户端入口与 contextMenu.icon 插槽注册
-│   ├── integration.js     # 工作区菜单项、行装饰与 MutationObserver
-│   ├── picker.js          # 自定义项目对话框（图标、表情、图片、收藏、多语言）
-│   ├── picker.css         # 对话框样式与隐藏原生文件夹图标的 CSS 规则
-│   ├── icons.js           # 紧凑图标目录解码器与记忆化渲染器
-│   ├── icon-catalog.js    # 生成的 1,543 个 Lucide 图标目录
-│   ├── render.js          # 将图标 / 表情 / 图片 / 默认样式渲染为 DOM 节点
-│   └── storage.js         # localStorage 状态、默认值与 JSON 导入导出
+│   ├── client.js            # 客户端入口和菜单图标注册
+│   ├── integration.js       # 工作区菜单和侧栏集成
+│   ├── picker.js            # 自定义项目对话框
+│   ├── picker.css           # 对话框和侧栏样式
+│   ├── icons.js             # 图标解码缓存和 SVG 渲染
+│   ├── icon-catalog.js      # 自动生成的图标目录，包含 1,543 个 Lucide 图标
+│   ├── render.js            # 图标、表情符号和图片渲染
+│   └── storage.js           # 本地偏好设置及其导入和导出
+├── scripts/
+│   ├── analysis/            # 仓库分析和未使用文件检查
+│   ├── ci/                  # Harness 集成检查
+│   ├── build-icons.mjs      # 生成图标目录
+│   ├── build-test-react.mjs # 生成 React 测试环境
+│   ├── banner-to-png.mjs    # 转换横幅图片
+│   ├── observer-cost.mjs    # 测量观察器的性能开销
+│   └── profile.mjs          # 性能分析
+├── locale/
+│   ├── en.json              # 英语
+│   └── zh.json              # 简体中文
+├── docs/
+│   ├── index.html           # 项目网站
+│   ├── banner.svg
+│   ├── banner.png
+│   ├── logo.png
+│   ├── readme-banner.webp
+│   ├── demo.gif
+│   └── picker.png
 ├── tests/
-│   ├── unit/              # Vitest + jsdom 单元测试
-│   └── browser/           # Playwright 端到端、选择器与构建产物测试（Chromium + Firefox）
-├── scripts/               # 图标构建、React 测试环境、性能分析与死文件检查
-├── docs/                  # GitHub Pages 网站、图标、横幅、演示 GIF 与截图
-├── index.js               # 宿主端插件入口（空实现）
-├── client.js              # 生成的 esbuild 浏览器构建产物
-├── cordis.patch.yml       # `dsh plugin add` 自动配置补丁
-└── package.json           # 包元数据、engines.dsh 兼容范围与脚本
+│   ├── browser/             # Playwright 测试
+│   └── unit/                # Vitest 和 jsdom 测试
+├── cordis.patch.yml         # Harness 插件注册
+├── playwright.config.js
+├── vitest.config.js
+├── package-lock.json
+└── package.json
 ```
 
 ## 隐私与安全
