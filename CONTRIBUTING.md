@@ -2,34 +2,32 @@
 
 Thanks for helping improve DSH Project Icons.
 
+Use [Issues](https://github.com/afnath-ahamed/dsh-project-icons/issues/new/choose)
+for bugs and feature requests and [Discussions](https://github.com/afnath-ahamed/dsh-project-icons/discussions)
+for questions. Discuss substantial changes in an issue first. Small fixes
+can go straight to a pull request.
+
+Report suspected vulnerabilities privately through [SECURITY.md](SECURITY.md).
+Remove personal paths, workspace names, tokens and credentials from reports,
+screenshots and test fixtures.
+
 ## Getting started
 
-1. Fork and clone the repository. Create a branch such as
-   `feat/short-description`, `fix/short-description`, or `docs/short-description`.
-2. Use Node.js 22 or later. Run `npm ci` to install from the lockfile.
-3. For plugin changes, edit `src/` and rebuild the generated `client.js`.
-   Make documentation and test changes in their corresponding files.
-4. For a fresh setup, install both Playwright browsers.
+1. Fork the repository, clone your fork and create a branch such as
+   `fix/sidebar-icon` or `docs/testing`.
+2. Use Node.js 24.22.3 or newer in the 24.x line, or 26.13.1 or later
+   (`^24.22.3 || >=26.13.1`). From the repository root, run the following.
 
    ```sh
+   npm ci
    npx playwright install chromium firefox
-   ```
-
-5. Build and run the checks below from the repository root. Build before the
-   browser suites so the end-to-end tests exercise the current bundle.
-
-   ```sh
-   npm run build
    npm test
-   npm run test:browser
-   npx playwright test --browser=firefox
    ```
 
-6. Review the diff for generated files, then commit. Open a pull request
-   describing the change and the checks you ran.
-
-Report suspected vulnerabilities privately using the instructions in
-[SECURITY.md](SECURITY.md).
+3. Edit plugin code in `src/`. Keep changes focused and add a regression
+   test for each bug fix.
+4. Follow [Testing](#testing) before opening a pull request. Review the
+   generated `client.js` diff and commit bundle changes with the source.
 
 ## Guidelines
 
@@ -39,6 +37,27 @@ Report suspected vulnerabilities privately using the instructions in
 - Add unit coverage for changed logic and browser coverage for changed UI behavior.
 - Keep user-facing text in English and Simplified Chinese.
 - Run `node scripts/build-icons.mjs` only for intentional icon catalog changes.
+
+## Testing
+
+Run these commands in order to reproduce the local checks from
+[CI](.github/workflows/ci.yml).
+
+```sh
+npm run verify
+npx playwright test --browser=firefox
+```
+
+- `npm run verify` runs Vitest, builds `client.js`, runs Playwright in
+  Chromium and inspects the npm package with `npm pack --dry-run`.
+  The browser script also builds the React fixture needed by Firefox.
+- The second command runs Firefox separately. After source changes, rebuild
+  before running individual browser tests.
+- Put logic tests in `tests/unit/` and UI workflows in `tests/browser/`.
+  Check icon selection, persistence after reload and reset to the native icon.
+- A separate Linux CI job installs Harness `0.4.0-rc.1` and the local plugin
+  in a temporary `DSH_HOME`. It exercises the real sidebar in Chromium.
+  Check that job before merging. Keep authenticated app URLs out of reports.
 
 ## Repository hygiene
 
@@ -53,12 +72,15 @@ the figures change.
 ## Brand assets
 
 - `icon.svg` is the package icon exported by `package.json`.
-- `docs/logo.png` is the 2× raster of that icon displayed at 96 px in both READMEs.
+- `docs/logo.png` is the landing page favicon.
+- Both READMEs display `docs/readme-banner.webp`. Review it separately
+  when changing the banner. The PNG script only writes `docs/banner.png`.
 - `docs/picker.png` is the Chromium screenshot used on the landing page and
   linked from both READMEs. The full Chromium suite can regenerate it.
   To refresh just this screenshot, run the following command.
 
   ```sh
+  npm run build
   npm run test:browser -- --grep "captures the documentation screenshot"
   ```
 
@@ -77,17 +99,47 @@ the figures change.
 
 ## Measurement scripts
 
-These scripts back the figures in the README and CHANGELOG. Start the local
-fixture server with `node tests/browser/server.mjs`, then run either script
+These scripts back the figures in the README and CHANGELOG. Run `npm run build`
+and `node scripts/build-test-react.mjs` first. Start the local fixture
+server with `node tests/browser/server.mjs`, then run either script
 in a second terminal.
 
 - `node scripts/profile.mjs` measures dialog opening, tab switching, and search.
 - `node scripts/observer-cost.mjs` measures a sidebar observer pass.
 
+## Performance testing
+
+Run `npm test` to check preference loading, decoration of 300 sidebar rows
+and scaling as the row count grows. Investigate regressions before changing
+thresholds. For performance changes, report the OS, Node version, workspace
+size and before-and-after timings on the same machine.
+
+## Release process
+
+1. Update the version in `package.json` and `package-lock.json`. Move the
+   relevant changelog entries under the new version. Update both READMEs
+   when behavior, compatibility or published measurements change.
+2. Run the checks in [Testing](#testing). Inspect the package file list and
+   commit any changes to generated bundles with their source.
+3. Merge the release pull request after CI passes. Tag the merged commit
+   as `vX.Y.Z` and create a GitHub release with **What changed**,
+   **Compatibility** and **Install** instructions.
+4. After release approval, publish from a clean checkout of that tag with
+   `npm publish --access public`. Replace `X.Y.Z` with the released version
+   and compare `npm view dsh-project-icons@X.Y.Z version gitHead`
+   with the release version and the commit shown by `git rev-list -1 vX.Y.Z`.
+
 ## Commit messages
 
-Use conventional prefixes such as `feat:`, `fix:`, `perf:`, `docs:`, `test:`,
-or `chore:`.
+Use a short, descriptive subject with a prefix such as `fix:`, `feat:`,
+`docs:`, `test:`, `perf:`, or `chore:`.
+
+## Pull requests
+
+Explain the problem, the change and how you verified it. List the commands,
+platforms and browsers you tested. For visual changes, include a screenshot
+with synthetic workspace names. Summarize user-facing changes in
+[CHANGELOG.md](CHANGELOG.md) under `Unreleased`, creating the section if needed.
 
 ## Default branch protection
 
@@ -96,6 +148,10 @@ Make changes on a separate branch. To undo a change already on `main`, open
 a pull request with a revert commit.
 
 ## Translations
+
+Keep English and Simplified Chinese in sync. Plugin metadata and Overview
+document paths live in `locale/en.json` and `locale/zh.json`. Use Markdown
+for both READMEs so Harness can render their images and links.
 
 Additional languages are welcome. Update the message dictionaries in
 `src/picker.js` and keep English as the fallback. When adding a language,
