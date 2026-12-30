@@ -33,12 +33,6 @@ Recorded in the DeepSeek Harness web app. [Watch the customization demo](https:/
 | Windows Desktop | Tested with DeepSeek Harness `0.2.2-rc.5` up to plugin version `0.2.7`. |
 | macOS | Unverified. |
 
-The web checks run in CI. The job installs Harness on a Linux runner, adds this
-plugin, starts `dsh web`, and drives the sidebar with Playwright. It confirms the
-menu entry, the picker, a single rendered glyph, reload persistence, and that
-Reset restores the folder. See `.github/workflows/ci.yml` and
-`scripts/ci/real-app-check.mjs`.
-
 ## Key Features
 
 - **1,543 Lucide icons** with search, categories, and synonyms. Duplicate aliases are removed.
@@ -72,7 +66,6 @@ For a local checkout, select the repository directory in **Plugins → Add plugi
 
 - **Client bundle:** Minified browser IIFE (`client.js`, built with `esbuild`, zero runtime dependencies; `index.js` is an intentional host no-op).
 - **DSH integration:** Registers a `workspace` context menu entry and `contextMenu.icon` slot via the host’s React instance, keeping native sidebar rows intact.
-- **Testing:** 22 unit tests (**Vitest + jsdom**) and 39 browser tests (**Playwright** on Chromium & Firefox).
 
 The built client is about **273 KiB**. The picker renders **72 icons** or **48 emoji** per page. These are approximate measurements from the local Chromium fixture with style and layout forced.
 
@@ -84,6 +77,12 @@ The built client is about **273 KiB**. The picker renders **72 icons** or **48 e
 | Switch tabs | ~0.2–2 ms |
 
 To reproduce the measurements, start `node tests/browser/server.mjs` in one terminal, then run `node scripts/profile.mjs` in a second terminal.
+
+### Testing
+
+The suite includes 22 unit tests with Vitest and jsdom and 39 browser tests with Playwright in Chromium and Firefox.
+
+The [CI workflow](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml) runs [web app tests](https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs) that verify the icon picker opens, only one icon appears after saving, the custom icon persists after reload, and **Reset** restores the default folder icon.
 
 ## Project Directory Tree
 
