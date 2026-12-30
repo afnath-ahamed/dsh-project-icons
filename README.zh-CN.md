@@ -20,7 +20,7 @@
 
 ![在自定义项目对话框中将工作区的文件夹图标换成青绿色火箭](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-演示使用插件的浏览器测试环境录制。[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
+演示在 DeepSeek Harness 网页版中录制。[查看自定义对话框的静态截图](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png)。
 
 ### 兼容性
 

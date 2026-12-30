@@ -20,7 +20,7 @@ Customize DeepSeek Harness workspace icons, colors, emoji, and images while keep
 
 ![The Customize Project dialog changes a workspace folder to a teal rocket](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/demo.gif)
 
-Recorded with the plugin’s browser test fixture. [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
+Recorded in the DeepSeek Harness web app. [View a still of the customization dialog](https://raw.githubusercontent.com/afnath-ahamed/dsh-project-icons/main/docs/picker.png).
 
 ### Compatibility
 
