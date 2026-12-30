@@ -24,14 +24,14 @@ Recorded in the DeepSeek Harness web app. [Watch the customization demo](https:/
 
 ### Compatibility
 
-| Environment | Status |
+| Environment | Requirement or test coverage |
 | --- | --- |
-| DeepSeek Harness `0.4.0-rc.1` on Windows Desktop | Tested |
-| DeepSeek Harness `0.4.0-rc.1` in a web browser (Chromium) | Tested |
-| DeepSeek Harness `0.4.0-rc.1` on Linux (web app, driven in CI) | Tested |
-| DeepSeek Harness `0.3.0-rc.2` on Windows Desktop | Tested up to plugin 0.2.9 |
-| DeepSeek Harness `0.2.2-rc.5` on Windows Desktop | Tested up to plugin 0.2.7 |
-| macOS | Unverified |
+| Windows Desktop | Tested with DeepSeek Harness `0.4.0-rc.1`. |
+| Web browser | Tested with DeepSeek Harness `0.4.0-rc.1` in Chromium. |
+| Linux | CI tests the DeepSeek Harness `0.4.0-rc.1` web app in Chromium using Playwright to verify the project icon picker and confirm that icons persist after reload. |
+| Windows Desktop | Tested with DeepSeek Harness `0.3.0-rc.2` up to plugin version `0.2.9`. |
+| Windows Desktop | Tested with DeepSeek Harness `0.2.2-rc.5` up to plugin version `0.2.7`. |
+| macOS | Unverified. |
 
 The web checks run in CI. The job installs Harness on a Linux runner, adds this
 plugin, starts `dsh web`, and drives the sidebar with Playwright. It confirms the
