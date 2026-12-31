@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.12
+
+- Update the English and Simplified Chinese READMEs with a new customization demo, clearer compatibility and testing details, and an expanded project directory tree.
+- Refresh the README banner and contributor guide. Plugin behavior and compatibility are unchanged.
+
 ## 0.2.11
 
 - **The Plugins → Overview tab now renders the whole document.** DSH's Plugins page renders a bundle's detail document as Markdown and intentionally omits raw HTML. The README's centered logo, `<h1>`, badges, banner, demo GIF and caption were raw HTML, so the in-app Overview showed empty "Overview" and "Demo" headings and only the Markdown sections. `README.md` and `README.zh-CN.md` are now pure Markdown: the banner, demo GIF, badges and links are all kept as standard Markdown images and links, so the Overview displays the demo animation, banner and badges too. Only the centering and fixed image widths are gone; GitHub loses those cosmetic touches as well.
