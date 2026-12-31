@@ -165,6 +165,13 @@
     .compat { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95rem; }
     .compat thead th { background: rgba(255, 255, 255, .03); color: var(--muted); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
     .compat th, .compat td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .compat th:first-child { width: 23%; }
+    .compat .pill { white-space: nowrap; }
+    @media (max-width: 540px) {
+      .compat th, .compat td { padding: 12px 8px; overflow-wrap: anywhere; }
+      .compat th:first-child { width: 34%; }
+      .compat thead th { font-size: .72rem; letter-spacing: .02em; }
+    }
     .compat tbody tr:last-child td { border-bottom: 0; }
     .compat tbody tr { transition: background .15s ease; }
     .compat tbody tr:hover { background: rgba(255, 255, 255, .025); }
@@ -227,20 +234,20 @@
 
   <figure class="showcase">
     <div class="showcase-frame">
-      <img id="demo-img" src="demo.gif" width="600" height="503" decoding="async" alt="The Customize Project dialog changes a workspace folder to a teal rocket">
+      <img id="demo-img" src="demo.gif" width="1024" height="624" decoding="async" alt="The Customize Project dialog changes a workspace folder to a teal rocket">
     </div>
     <figcaption>
-      <span data-i18n="demoCaption">Recorded with the browser test fixture.</span>
-      <a href="picker.png" target="_blank" rel="noopener" data-i18n="demoStill">View a still of the customization dialog</a>
+      <span data-i18n="demoCaption">Recorded in the DeepSeek Harness web app.</span>
+      <a href="demo.gif" target="_blank" rel="noopener" data-i18n="demoLink">Watch the customization demo</a>
     </figcaption>
   </figure>
 
   <h2 data-i18n="whyHeading">Why</h2>
   <div class="grid">
-    <div class="card"><h3 data-i18n="f1Title">1,543 icons</h3><p data-i18n="f1Body">The complete Lucide set, searchable, with categories and synonyms.</p></div>
-    <div class="card"><h3 data-i18n="f2Title">Colors, emoji, images</h3><p data-i18n="f2Body">40 preset swatches, hex colors, emoji, or your own PNG, JPEG, or WebP.</p></div>
-    <div class="card"><h3 data-i18n="f3Title">Native sidebar</h3><p data-i18n="f3Body">Only the folder glyph changes; menus, clicks, and titles stay untouched.</p></div>
-    <div class="card"><h3 data-i18n="f4Title">Private by design</h3><p data-i18n="f4Body">Offline, no telemetry, no conversation access. Favorites and settings stay in localStorage with JSON export/import.</p></div>
+    <div class="card"><h3 data-i18n="f1Title">1,543 icons</h3><p data-i18n="f1Body">Search Lucide icons by name, category or synonym. Duplicate aliases are removed. Save favorites or revisit recent icons.</p></div>
+    <div class="card"><h3 data-i18n="f2Title">Colors, emoji, images</h3><p data-i18n="f2Body">Use 40 presets, the system color picker, or a hex value. Choose emoji or upload PNG, JPEG, or WebP images. Images are cropped and resized locally to 64×64 squares with an optional circular crop.</p></div>
+    <div class="card"><h3 data-i18n="f3Title">Native sidebar</h3><p data-i18n="f3Body">Custom icons replace the folder icon. Workspace titles and clicks work as usual. Reset restores the folder icon.</p></div>
+    <div class="card"><h3 data-i18n="f4Title">Private by design</h3><p data-i18n="f4Body">The plugin works offline, sends no telemetry and never reads conversations. Settings stay in localStorage with JSON import and export.</p></div>
     <div class="card"><h3 data-i18n="f5Title">Bilingual</h3><p data-i18n="f5Body">English and Simplified Chinese, following the Harness language or switched manually.</p></div>
     <div class="card"><h3 data-i18n="f6Title">Open source</h3><p data-i18n="f6Body">MIT licensed, ~273 KiB bundle, verified with unit, browser, and real-app CI tests.</p></div>
   </div>
@@ -251,13 +258,15 @@
     <pre><code>dsh-project-icons</code></pre>
     <button type="button" class="copy-btn" aria-live="polite" data-copy="dsh-project-icons" data-i18n="copy">Copy</button>
   </div>
-  <p data-i18n="installStep2">Restart Harness, open a workspace’s <strong>⋯</strong> menu, choose <strong>Customize Project</strong>, and click <strong>Save</strong>.</p>
+  <p data-i18n="installStep2">Install the plugin and restart Harness. Open a workspace’s <strong>⋯</strong> menu and choose <strong>Customize Project</strong>. Pick an icon, color, emoji, or image and click <strong>Save</strong>.</p>
   <p data-i18n="installReset">To restore the default folder icon, open <strong>Customize Project</strong>, choose <strong>Reset</strong>, and click <strong>Save</strong>.</p>
   <p data-i18n="installCliLabel">Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):</p>
   <div class="code-block">
     <pre><code>dsh plugin --profile PROFILE_NAME add dsh-project-icons</code></pre>
     <button type="button" class="copy-btn" aria-live="polite" data-copy="dsh plugin --profile PROFILE_NAME add dsh-project-icons" data-i18n="copy">Copy</button>
   </div>
+
+  <p data-i18n="installLocal">For a local checkout, select the repository directory in <strong>Plugins → Add plugin</strong>.</p>
 
   <h2 data-i18n="compatHeading">Compatibility</h2>
   <div class="compat-stage">
@@ -266,39 +275,41 @@
         <thead>
           <tr>
             <th data-i18n="compatEnv">Environment</th>
-            <th data-i18n="compatStatus">Status</th>
+            <th data-i18n="compatStatus">Requirement or test coverage</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-i18n="compatRow1">DeepSeek Harness <code>0.4.0-rc.1</code> on Windows Desktop</td>
-            <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
+            <td data-i18n="compatRow1">Windows Desktop</td>
+            <td data-i18n="coverage1">Tested with DeepSeek Harness <code class="pill pill-ok">0.4.0-rc.1</code>.</td>
           </tr>
           <tr>
-            <td data-i18n="compatRow2">DeepSeek Harness <code>0.4.0-rc.1</code> in a web browser (Chromium)</td>
-            <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
+            <td data-i18n="compatRow2">Web browser</td>
+            <td data-i18n="coverage2">Tested with DeepSeek Harness <code class="pill pill-ok">0.4.0-rc.1</code> in Chromium.</td>
           </tr>
           <tr>
-            <td data-i18n="compatRow3">DeepSeek Harness <code>0.4.0-rc.1</code> on Linux (web app, driven in CI)</td>
-            <td><span class="pill pill-ok" data-i18n="statusTested">Tested</span></td>
+            <td data-i18n="compatRow3">Linux</td>
+            <td data-i18n="coverage3">CI tests the DeepSeek Harness <code class="pill pill-ok">0.4.0-rc.1</code> web app in Chromium using Playwright to verify the project icon picker and confirm that icons persist after reload.</td>
           </tr>
           <tr>
-            <td data-i18n="compatRow4">DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop</td>
-            <td><span class="pill pill-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.9</span></td>
+            <td data-i18n="compatRow4">Windows Desktop</td>
+            <td data-i18n="coverage4">Tested with DeepSeek Harness <code class="pill pill-muted">0.3.0-rc.2</code> up to plugin version <code class="pill pill-muted">0.2.9</code>.</td>
           </tr>
           <tr>
-            <td data-i18n="compatRow5">DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop</td>
-            <td><span class="pill pill-muted" data-i18n="statusLegacy">Tested up to plugin 0.2.7</span></td>
+            <td data-i18n="compatRow5">Windows Desktop</td>
+            <td data-i18n="coverage5">Tested with DeepSeek Harness <code class="pill pill-muted">0.2.2-rc.5</code> up to plugin version <code class="pill pill-muted">0.2.7</code>.</td>
           </tr>
           <tr>
             <td data-i18n="compatRow6">macOS</td>
-            <td><span class="pill pill-muted" data-i18n="statusUnverified">Unverified</span></td>
+            <td data-i18n="coverage6"><span class="pill pill-muted">Unverified.</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
-  <p class="compat-note" data-i18n="compatNote">The web checks run in CI on a Linux runner: it installs Harness, adds this plugin, starts <code>dsh web</code>, and drives the sidebar with Playwright (menu entry, picker, single glyph, reload persistence, and Reset). See <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> and <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>.</p>
+  <h2 data-i18n="testingHeading">Testing</h2>
+  <p class="compat-note" data-i18n="testCounts">The suite includes 22 unit tests with Vitest and jsdom and 39 browser tests with Playwright in Chromium and Firefox.</p>
+  <p class="compat-note" data-i18n="testChecks">The <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">CI workflow</a> runs <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">web app tests</a> that verify the icon picker opens, only one icon appears after saving, the custom icon persists after reload, and <strong>Reset</strong> restores the default folder icon.</p>
 
 </main>
 <footer class="wrap">
@@ -325,27 +336,39 @@
       badge: "· Public beta · MIT",
       tagline: "Give every DeepSeek Harness workspace its own icon, color, emoji, or image while keeping the native sidebar.",
       ctaInstall: "Install", ctaDocs: "Documentation", ctaNpm: "View on npm",
-      demoCaption: "Recorded with the browser test fixture.", demoStill: "View a still of the customization dialog",
+      demoCaption: "Recorded in the DeepSeek Harness web app.",
+      demoLink: "Watch the customization demo",
       whyHeading: "Why",
-      f1Title: "1,543 icons", f1Body: "The complete Lucide set, searchable, with categories and synonyms.",
-      f2Title: "Colors, emoji, images", f2Body: "40 preset swatches, hex colors, emoji, or your own PNG, JPEG, or WebP.",
-      f3Title: "Native sidebar", f3Body: "Only the folder glyph changes; menus, clicks, and titles stay untouched.",
-      f4Title: "Private by design", f4Body: "Offline, no telemetry, no conversation access. Favorites and settings stay in localStorage with JSON export/import.",
+      f1Title: "1,543 icons", f1Body: "Search Lucide icons by name, category or synonym. Duplicate aliases are removed. Save favorites or revisit recent icons.",
+      f2Title: "Colors, emoji, images", f2Body: "Use 40 presets, the system color picker, or a hex value. Choose emoji or upload PNG, JPEG, or WebP images. Images are cropped and resized locally to 64×64 squares with an optional circular crop.",
+      f3Title: "Native sidebar", f3Body: "Custom icons replace the folder icon. Workspace titles and clicks work as usual. Reset restores the folder icon.",
+      f4Title: "Private by design", f4Body: "The plugin works offline, sends no telemetry and never reads conversations. Settings stay in localStorage with JSON import and export.",
       f5Title: "Bilingual", f5Body: "English and Simplified Chinese, following the Harness language or switched manually.",
       f6Title: "Open source", f6Body: "MIT licensed, ~273 KiB bundle, verified with unit, browser, and real-app CI tests.",
       installHeading: "Install",
       installStep1: "In DeepSeek Harness, open <strong>Plugins → Add plugin</strong> and enter:",
-      installStep2: "Restart Harness, open a workspace’s <strong>⋯</strong> menu, choose <strong>Customize Project</strong>, and click <strong>Save</strong>.",
+      installStep2: "Install the plugin and restart Harness. Open a workspace’s <strong>⋯</strong> menu and choose <strong>Customize Project</strong>. Pick an icon, color, emoji, or image and click <strong>Save</strong>.",
       installReset: "To restore the default folder icon, open <strong>Customize Project</strong>, choose <strong>Reset</strong>, and click <strong>Save</strong>.",
       installCliLabel: "Or install via the Harness CLI (replace <code>PROFILE_NAME</code> with your profile):",
-      compatHeading: "Compatibility", compatEnv: "Environment", compatStatus: "Status",
-      compatRow1: "DeepSeek Harness <code>0.4.0-rc.1</code> on Windows Desktop", statusTested: "Tested",
-      compatRow2: "DeepSeek Harness <code>0.4.0-rc.1</code> in a web browser (Chromium)",
-      compatRow3: "DeepSeek Harness <code>0.4.0-rc.1</code> on Linux (web app, driven in CI)",
-      compatRow4: "DeepSeek Harness <code>0.3.0-rc.2</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.9",
-      compatRow5: "DeepSeek Harness <code>0.2.2-rc.5</code> on Windows Desktop", statusLegacy: "Tested up to plugin 0.2.7",
-      compatRow6: "macOS", statusUnverified: "Unverified",
-      compatNote: 'The web checks run in CI on a Linux runner: it installs Harness, adds this plugin, starts <code>dsh web</code>, and drives the sidebar with Playwright (menu entry, picker, single glyph, reload persistence, and Reset). See <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> and <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>.',
+      installLocal: "For a local checkout, select the repository directory in <strong>Plugins → Add plugin</strong>.",
+      compatHeading: "Compatibility",
+      compatEnv: "Environment",
+      compatStatus: "Requirement or test coverage",
+      compatRow1: "Windows Desktop",
+      coverage1: "Tested with DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code>.",
+      compatRow2: "Web browser",
+      coverage2: "Tested with DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code> in Chromium.",
+      compatRow3: "Linux",
+      coverage3: "CI tests the DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code> web app in Chromium using Playwright to verify the project icon picker and confirm that icons persist after reload.",
+      compatRow4: "Windows Desktop",
+      coverage4: "Tested with DeepSeek Harness <code class=\"pill pill-muted\">0.3.0-rc.2</code> up to plugin version <code class=\"pill pill-muted\">0.2.9</code>.",
+      compatRow5: "Windows Desktop",
+      coverage5: "Tested with DeepSeek Harness <code class=\"pill pill-muted\">0.2.2-rc.5</code> up to plugin version <code class=\"pill pill-muted\">0.2.7</code>.",
+      compatRow6: "macOS",
+      coverage6: "<span class=\"pill pill-muted\">Unverified.</span>",
+      testingHeading: "Testing",
+      testCounts: "The suite includes 22 unit tests with Vitest and jsdom and 39 browser tests with Playwright in Chromium and Firefox.",
+      testChecks: "The <a href=\"https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml\">CI workflow</a> runs <a href=\"https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs\">web app tests</a> that verify the icon picker opens, only one icon appears after saving, the custom icon persists after reload, and <strong>Reset</strong> restores the default folder icon.",
       footerNote: "DSH Project Icons is an independent community plugin, not an official DeepSeek product.",
       linkChangelog: "Changelog", linkPrivacy: "Privacy", linkSecurity: "Security", linkLicense: "MIT License", linkDiscussions: "Discussions", linkIssues: "Issues",
       copy: "Copy", copied: "Copied"
@@ -357,27 +380,39 @@
       badge: "· 公开测试版 · MIT",
       tagline: "为 DeepSeek Harness 工作区设置图标、颜色、表情符号或图片，同时保留原有侧栏。",
       ctaInstall: "安装", ctaDocs: "文档", ctaNpm: "在 npm 上查看",
-      demoCaption: "使用浏览器测试环境录制。", demoStill: "查看自定义对话框的静态截图",
+      demoCaption: "演示在 DeepSeek Harness 网页版中录制。",
+      demoLink: "观看项目图标自定义演示",
       whyHeading: "为什么选择它",
-      f1Title: "1,543 个图标", f1Body: "完整 Lucide 图标集，支持搜索、分类和同义词。",
-      f2Title: "颜色、表情符号与图片", f2Body: "40 个预设色块、十六进制颜色、表情符号，或自定义 PNG / JPEG / WebP。",
-      f3Title: "保留原有侧栏", f3Body: "仅替换文件夹图标；原有菜单、点击交互与标题完全不变。",
-      f4Title: "注重隐私", f4Body: "完全离线、无遥测、不访问对话内容，收藏与设置仅保存在 localStorage 并支持 JSON 导出/导入。",
+      f1Title: "1,543 个图标", f1Body: "支持搜索、分类和同义词。已去除 Lucide 图标的重复别名。可收藏图标或查看最近使用的图标。",
+      f2Title: "颜色、表情符号与图片", f2Body: "可选 40 种预设颜色、系统取色器或十六进制色值。也可使用表情符号，或将 PNG、JPEG 和 WebP 图片在本机裁剪为 64×64 方形缩略图，支持圆形显示。",
+      f3Title: "保留原有侧栏", f3Body: "自定义图标替换原有文件夹图标。工作区标题和点击操作保持不变，可随时重置。",
+      f4Title: "注重隐私", f4Body: "插件离线运行，不发送遥测数据，也不访问对话。设置保存在浏览器的 localStorage 中，支持 JSON 导入和导出。",
       f5Title: "中英双语", f5Body: "支持简体中文与英文，可跟随 Harness 语言或手动切换。",
       f6Title: "开源可靠", f6Body: "MIT 许可，约 273 KiB 构建产物，具备单元测试、浏览器测试与真实应用 CI 验证。",
       installHeading: "安装",
       installStep1: "在 DeepSeek Harness 中打开 <strong>插件 → 添加插件</strong>，输入：",
-      installStep2: "重启 Harness，打开工作区的 <strong>⋯</strong> 菜单，选择 <strong>自定义项目</strong>，然后点击 <strong>保存</strong>。",
+      installStep2: "安装插件并重启 Harness。打开工作区的 <strong>⋯</strong> 菜单，选择 <strong>自定义项目</strong>。选择图标、颜色、表情符号或图片，然后点击 <strong>保存</strong>。",
       installReset: "要恢复默认文件夹图标，请打开 <strong>自定义项目</strong>，点击 <strong>重置</strong>，再点击 <strong>保存</strong>。",
       installCliLabel: "或通过 Harness 命令行安装（将 <code>PROFILE_NAME</code> 替换为你的配置名）：",
-      compatHeading: "兼容性", compatEnv: "环境", compatStatus: "状态",
-      compatRow1: "Windows 桌面版 DeepSeek Harness <code>0.4.0-rc.1</code>", statusTested: "已验证",
-      compatRow2: "浏览器版 DeepSeek Harness <code>0.4.0-rc.1</code>（Chromium）",
-      compatRow3: "Linux 上的 DeepSeek Harness <code>0.4.0-rc.1</code>（网页版，CI 自动验证）",
-      compatRow4: "Windows 桌面版 DeepSeek Harness <code>0.3.0-rc.2</code>", statusLegacy: "已验证（插件 0.2.9 及更早）",
-      compatRow5: "Windows 桌面版 DeepSeek Harness <code>0.2.2-rc.5</code>", statusLegacy: "已验证（插件 0.2.7 及更早）",
-      compatRow6: "macOS", statusUnverified: "尚未验证",
-      compatNote: '网页版验证在 CI 中运行：任务在 Linux 运行器上安装 Harness、安装本插件、启动 <code>dsh web</code>，并用 Playwright 操作侧边栏（确认菜单项、选择器、只渲染一个图标、刷新保留及重置恢复）。参见 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml">ci.yml</a> 与 <a href="https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs">real-app-check.mjs</a>。',
+      installLocal: "如果要从本地安装，请在 <strong>插件 → 添加插件</strong> 中选择本仓库目录。",
+      compatHeading: "兼容性",
+      compatEnv: "环境",
+      compatStatus: "要求或测试情况",
+      compatRow1: "Windows 桌面版",
+      coverage1: "已在 DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code> 上测试。",
+      compatRow2: "网页版",
+      coverage2: "已在 Chromium 中测试 DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code>。",
+      compatRow3: "Linux",
+      coverage3: "CI 使用 Playwright 在 Chromium 中测试 DeepSeek Harness <code class=\"pill pill-ok\">0.4.0-rc.1</code> 网页版，验证项目图标选择器能否正常工作，并确认重新加载页面后仍保留自定义图标。",
+      compatRow4: "Windows 桌面版",
+      coverage4: "已在 DeepSeek Harness <code class=\"pill pill-muted\">0.3.0-rc.2</code> 上测试，测试覆盖至插件版本 <code class=\"pill pill-muted\">0.2.9</code>。",
+      compatRow5: "Windows 桌面版",
+      coverage5: "已在 DeepSeek Harness <code class=\"pill pill-muted\">0.2.2-rc.5</code> 上测试，测试覆盖至插件版本 <code class=\"pill pill-muted\">0.2.7</code>。",
+      compatRow6: "macOS",
+      coverage6: "<span class=\"pill pill-muted\">尚未验证。</span>",
+      testingHeading: "测试",
+      testCounts: "测试套件包含 22 项使用 Vitest 和 jsdom 的单元测试，以及 39 项通过 Playwright 在 Chromium 和 Firefox 中运行的浏览器测试。",
+      testChecks: "<a href=\"https://github.com/afnath-ahamed/dsh-project-icons/blob/main/.github/workflows/ci.yml\">CI 工作流</a>会运行<a href=\"https://github.com/afnath-ahamed/dsh-project-icons/blob/main/scripts/ci/real-app-check.mjs\">网页版测试</a>，验证图标选择器能否打开、保存后是否只显示一个图标、重新加载页面后是否保留自定义图标，以及点击 <strong>重置</strong> 后是否恢复默认文件夹图标。",
       footerNote: "DSH Project Icons 是由社区独立维护的插件，并非 DeepSeek 官方产品。",
       linkChangelog: "更新日志", linkPrivacy: "隐私说明", linkSecurity: "安全策略", linkLicense: "MIT 许可证", linkDiscussions: "讨论区", linkIssues: "问题反馈",
       copy: "复制", copied: "已复制"
